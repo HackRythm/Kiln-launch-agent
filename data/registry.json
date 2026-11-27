@@ -1,0 +1,71 @@
+[
+  {
+    "conflicts": [],
+    "dependencies": [
+      "auth"
+    ],
+    "flag_key": "cap_basic_chat",
+    "id": "basic_chat",
+    "monthly_cost_inr": 350,
+    "simulated": true
+  },
+  {
+    "conflicts": [],
+    "dependencies": [
+      "storage",
+      "auth"
+    ],
+    "flag_key": "cap_document_analysis",
+    "id": "document_analysis",
+    "monthly_cost_inr": 250,
+    "simulated": false
+  },
+  {
+    "conflicts": [],
+    "dependencies": [
+      "auth"
+    ],
+    "flag_key": "cap_storage",
+    "id": "storage",
+    "monthly_cost_inr": 150,
+    "simulated": true
+  },
+  {
+    "conflicts": [],
+    "dependencies": [
+      "auth"
+    ],
+    "flag_key": "cap_collaboration",
+    "id": "collaboration",
+    "monthly_cost_inr": 100,
+    "simulated": false
+  },
+  {
+    "conflicts": [],
+    "dependencies": [],
+    "flag_key": "cap_auth",
+    "id": "auth",
+    "monthly_cost_inr": 50,
+    "simulated": true
+  },
+  {
+    "conflicts": [],
+    "dependencies": [
+      "basic_chat"
+    ],
+    "flag_key": "cap_premium_model",
+    "id": "premium_model",
+    "monthly_cost_inr": 900,
+    "simulated": false
+  },
+  {
+    "conflicts": [],
+    "dependencies": [
+      "auth"
+    ],
+    "flag_key": "cap_analytics",
+    "id": "analytics",
+    "monthly_cost_inr": 150,
+    "simulated": true
+  }
+]

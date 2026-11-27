@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: kiln
+Version: 0.1.0
+Summary: Kiln — Forge business intent into a live, verified product on Flagsmith
+Requires-Python: >=3.12
+Requires-Dist: typer>=0.13.0
+Requires-Dist: rich>=13.9.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: pydantic>=2.9.0
+Requires-Dist: pydantic-settings>=2.6.0
+Requires-Dist: flagsmith>=3.8.0
+Requires-Dist: google-genai>=1.0.0
+Requires-Dist: python-dotenv>=1.0.1
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"
