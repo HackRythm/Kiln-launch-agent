@@ -1,0 +1,12 @@
+{
+  "environment_id": "offline-fixture",
+  "flag_ids": {
+    "cap_basic_chat": "1",
+    "cap_document_analysis": "2",
+    "cap_storage": "3",
+    "cap_collaboration": "4",
+    "cap_auth": "5",
+    "cap_premium_model": "6",
+    "cap_analytics": "7"
+  }
+}

@@ -1,7 +1,8 @@
 {
-  "allowed_currency": "INR",
+  "policy_version": "policy-v1",
   "cost_model_version": "demo-v1",
   "flat_other_cost_minor": 10000,
-  "max_rollout_pct": 100,
-  "policy_version": "policy-v1"
+  "allowed_currency": "INR",
+  "minimum_margin_bps": 0,
+  "max_rollout_pct": 100
 }

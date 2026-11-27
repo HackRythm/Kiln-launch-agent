@@ -1,0 +1,25 @@
+{
+  "product_name": "AI Business Starter",
+  "price_minor": 249900,
+  "currency": "INR",
+  "interval": "month",
+  "required_modules": [
+    "basic_chat",
+    "document_analysis",
+    "storage",
+    "collaboration"
+  ],
+  "excluded_modules": [
+    "premium_model"
+  ],
+  "limits": {
+    "storage_gb": 10,
+    "team_seats": 5
+  },
+  "eligibility": {
+    "country": "IN",
+    "account_type": "SMB",
+    "prospect_rollout_pct": 10
+  },
+  "min_margin_bps": 3000
+}

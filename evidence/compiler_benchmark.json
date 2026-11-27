@@ -1,0 +1,8 @@
+{
+  "cases": 2286,
+  "accepted": 904,
+  "rejected": 1382,
+  "oracle_mismatches": 0,
+  "elapsed_seconds": 0.219574,
+  "scope": "synthetic registry, exhaustive required subsets \u00d7 prices \u00d7 margins \u00d7 exclusions; offline only"
+}
