@@ -80,24 +80,27 @@ def main(ctx: typer.Context) -> None:
             break
         if not raw:
             continue
+        if raw.lower().startswith("kiln "):
+            raw = raw[5:].strip()
         low = raw.lower()
-        if low in {"exit", "quit", "/exit", "/quit"}:
+        cmd_word = low.split(maxsplit=1)[0]
+        if cmd_word in {"exit", "quit", "/exit", "/quit"}:
             console.print(f"[{DIM}]Session ended.[/]")
             break
-        if low == "/help":
+        if cmd_word in {"/help", "help"}:
             render_help_panel(console)
             continue
-        if low == "/clear":
+        if cmd_word in {"/clear", "clear"}:
             console.clear()
             render_banner(console, provider_label, s.flagsmith_api_url)
             continue
-        if low == "/doctor":
+        if cmd_word in {"/doctor", "doctor"}:
             doctor()
             continue
-        if low == "/discover":
+        if cmd_word in {"/discover", "discover"}:
             discover()
             continue
-        if low.startswith("/approve"):
+        if cmd_word in {"/approve", "approve"}:
             parts = raw.split(maxsplit=1)
             lid = parts[1].strip() if len(parts) > 1 else last_launch_id
             if not lid:
@@ -105,7 +108,7 @@ def main(ctx: typer.Context) -> None:
             else:
                 approve(lid)
             continue
-        if low.startswith("/verify"):
+        if cmd_word in {"/verify", "verify"}:
             parts = raw.split(maxsplit=1)
             lid = parts[1].strip() if len(parts) > 1 else last_launch_id
             if not lid:
@@ -113,14 +116,14 @@ def main(ctx: typer.Context) -> None:
             else:
                 verify(lid)
             continue
-        if low.startswith("/catalog"):
+        if cmd_word in {"/catalog", "catalog"}:
             parts = raw.split(maxsplit=1)
             if len(parts) < 2:
                 console.print(f"[{ROSE}]Usage: /catalog <tenant_id>[/]")
             else:
                 catalog(parts[1].strip())
             continue
-        if low.startswith("/undo"):
+        if cmd_word in {"/undo", "undo"}:
             parts = raw.split(maxsplit=1)
             lid = parts[1].strip() if len(parts) > 1 else last_launch_id
             if not lid:
@@ -128,7 +131,7 @@ def main(ctx: typer.Context) -> None:
             else:
                 undo(lid)
             continue
-        if low.startswith("/audit"):
+        if cmd_word in {"/audit", "audit"}:
             parts = raw.split(maxsplit=1)
             lid = parts[1].strip() if len(parts) > 1 else last_launch_id
             if not lid:
