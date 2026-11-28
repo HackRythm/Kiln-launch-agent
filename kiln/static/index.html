@@ -7,883 +7,593 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
   <style>
-    /* ═══════════════════════════════════════════════════
-       ROOT TOKENS
-    ═══════════════════════════════════════════════════ */
+    /* ═══ ROOT ═══ */
     :root {
-      --bg: #000000;
-      --bg2: #060608;
-      --surface: rgba(10, 10, 14, 0.85);
-      --surface2: rgba(255,255,255,0.03);
+      --bg: #000;
+      --surface: rgba(8,9,14,0.88);
       --border: rgba(255,255,255,0.07);
       --border-hi: rgba(167,139,250,0.4);
       --text: #f0f0f0;
-      --muted: #5a5a6a;
-      --muted2: #888899;
+      --muted: #4a4a5a;
+      --muted2: #7a7a8a;
       --violet: #a78bfa;
-      --violet-dim: rgba(167,139,250,0.12);
+      --violet-glow: rgba(167,139,250,0.25);
       --cyan: #67e8f9;
-      --cyan-dim: rgba(103,232,249,0.10);
+      --cyan-glow: rgba(103,232,249,0.2);
       --emerald: #34d399;
-      --emerald-dim: rgba(52,211,153,0.10);
+      --emerald-glow: rgba(52,211,153,0.2);
       --amber: #fbbf24;
       --rose: #fb7185;
-      --rose-dim: rgba(251,113,133,0.10);
-      --r: 18px;
+      --rose-glow: rgba(251,113,133,0.2);
+      --r: 16px;
     }
-
-    /* ═══════════════════════════════════════════════════
-       RESET & BASE
-    ═══════════════════════════════════════════════════ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      background: var(--bg);
+      background: #000;
       color: var(--text);
       font-family: 'Space Grotesk', system-ui, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
-      cursor: default;
     }
-
-    /* grain overlay */
-    body::before {
+    /* grain */
+    body::after {
       content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 1000;
-      opacity: 0.55;
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+      opacity: 0.5;
     }
-
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .serif { font-family: 'Playfair Display', Georgia, serif; }
 
-    /* ═══════════════════════════════════════════════════
-       AMBIENT GLOW LAYER
-    ═══════════════════════════════════════════════════ */
-    #ambient {
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 0;
-      overflow: hidden;
-    }
-    .amb-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(120px);
-      animation: drift 18s ease-in-out infinite alternate;
-    }
-    .amb-orb:nth-child(1) {
-      width: 600px; height: 600px;
-      top: -20%; left: -15%;
-      background: radial-gradient(circle, rgba(167,139,250,0.08) 0%, transparent 70%);
-      animation-duration: 22s;
-    }
-    .amb-orb:nth-child(2) {
-      width: 500px; height: 500px;
-      top: 10%; right: -10%;
-      background: radial-gradient(circle, rgba(103,232,249,0.06) 0%, transparent 70%);
-      animation-duration: 17s;
-      animation-delay: -6s;
-    }
-    .amb-orb:nth-child(3) {
-      width: 400px; height: 400px;
-      bottom: -10%; left: 30%;
-      background: radial-gradient(circle, rgba(52,211,153,0.05) 0%, transparent 70%);
-      animation-duration: 25s;
-      animation-delay: -12s;
-    }
-    @keyframes drift {
-      0%   { transform: translate(0,0) scale(1); }
-      50%  { transform: translate(40px, 30px) scale(1.1); }
-      100% { transform: translate(-20px, -40px) scale(0.95); }
+    /* ═══ AMBIENT ═══ */
+    #ambient { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .amb { position:absolute; border-radius:50%; filter:blur(110px); animation:amb-drift 20s ease-in-out infinite alternate; }
+    .amb:nth-child(1){ width:700px;height:700px;top:-25%;left:-20%;background:radial-gradient(circle,rgba(167,139,250,0.07),transparent 70%);animation-duration:24s; }
+    .amb:nth-child(2){ width:550px;height:550px;top:5%;right:-15%;background:radial-gradient(circle,rgba(103,232,249,0.055),transparent 70%);animation-duration:19s;animation-delay:-7s; }
+    .amb:nth-child(3){ width:450px;height:450px;bottom:-15%;left:25%;background:radial-gradient(circle,rgba(52,211,153,0.04),transparent 70%);animation-duration:28s;animation-delay:-14s; }
+    @keyframes amb-drift {
+      0%  { transform:translate(0,0) scale(1); }
+      50% { transform:translate(50px,35px) scale(1.12); }
+      100%{ transform:translate(-25px,-50px) scale(0.93); }
     }
 
-    /* ═══════════════════════════════════════════════════
-       CANVAS PARTICLES
-    ═══════════════════════════════════════════════════ */
-    #particle-canvas {
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 1;
-      opacity: 0.35;
-    }
+    /* ═══ CURSOR GLOW ═══ */
+    #cg { position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:2;
+          background:radial-gradient(circle,rgba(167,139,250,0.065) 0%,transparent 70%);
+          transform:translate(-50%,-50%);transition:left .07s linear,top .07s linear;will-change:left,top; }
 
-    /* ═══════════════════════════════════════════════════
-       STICKY NAV
-    ═══════════════════════════════════════════════════ */
+    /* ═══ NAV ═══ */
     nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 900;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 48px;
-      transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+      position:fixed;top:0;left:0;right:0;z-index:900;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 44px;
+      transition:background .4s,border-color .4s;
     }
-    nav.scrolled {
-      background: rgba(0,0,0,0.78);
-      backdrop-filter: blur(24px) saturate(1.4);
-      border-bottom: 1px solid var(--border);
-    }
+    nav.scrolled { background:rgba(0,0,0,0.8);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--border); }
+    .nav-brand .wm { font-size:14px;font-weight:700;letter-spacing:.42em;color:var(--text);font-family:'Space Grotesk',sans-serif; }
+    .nav-brand .sm { font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--muted);display:block;margin-top:2px;text-transform:uppercase; }
+    .nav-tabs { display:flex;gap:2px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:999px;padding:4px; }
+    .nav-tab { background:transparent;border:none;color:var(--muted);padding:7px 20px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s cubic-bezier(.2,.8,.2,1); }
+    .nav-tab.active { background:var(--text);color:#000;font-weight:600; }
+    .nav-live { display:flex;align-items:center;gap:8px; }
+    .live-dot { width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);animation:live-pulse 2.5s ease-in-out infinite; }
+    @keyframes live-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.65)} }
+    .nav-live span { font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em; }
 
-    .nav-brand {
-      display: flex; flex-direction: column; gap: 2px;
-    }
-    .nav-brand .wordmark {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 700;
-      letter-spacing: 0.38em;
-      color: var(--text);
-      line-height: 1;
-    }
-    .nav-brand .submark {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px; letter-spacing: 0.18em;
-      color: var(--muted); text-transform: uppercase;
-    }
-
-    .nav-tabs {
-      display: flex; gap: 2px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px;
-    }
-    .nav-tab {
-      background: transparent; border: none;
-      color: var(--muted); padding: 7px 20px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; letter-spacing: 0.14em;
-      text-transform: uppercase; cursor: pointer;
-      transition: all 0.3s cubic-bezier(.2,.8,.2,1);
-    }
-    .nav-tab.active {
-      background: var(--text); color: #000;
-      font-weight: 600;
-    }
-
-    .nav-status {
-      display: flex; align-items: center; gap: 8px;
-    }
-    .status-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-      animation: pulse-dot 2.5s ease-in-out infinite;
-    }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(0.7); }
-    }
-    .nav-status span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; color: var(--muted); letter-spacing: 0.1em;
-    }
-
-    /* ═══════════════════════════════════════════════════
-       HERO
-    ═══════════════════════════════════════════════════ */
+    /* ═══ HERO ═══ */
     .hero {
-      position: relative; z-index: 10;
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      justify-content: flex-end;
-      padding: 0 48px 80px;
+      position:relative;z-index:10;min-height:100vh;
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:0 44px 76px;
     }
+    .hero-eyebrow { font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--violet);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px; }
+    .hero-eyebrow::before { content:'';display:inline-block;width:28px;height:1px;background:var(--violet); }
+    .hero-h1 { font-family:'Playfair Display',serif;font-size:clamp(60px,8.5vw,120px);font-weight:700;line-height:.93;letter-spacing:-.02em;color:var(--text);margin-bottom:6px; }
+    .hero-h1 em { font-style:italic;background:linear-gradient(135deg,var(--violet) 0%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .hero-sub-row { display:flex;align-items:flex-end;justify-content:space-between;margin-top:32px;gap:28px;flex-wrap:wrap; }
+    .hero-sub { font-size:14px;color:var(--muted2);line-height:1.65;max-width:400px;font-weight:300; }
+    .hero-scroll { display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;animation:scroll-bounce 2s ease-in-out infinite; }
+    @keyframes scroll-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+    .hero-corner { position:absolute;top:110px;right:44px;text-align:right; }
+    .corner-bg-k { font-family:'Playfair Display',serif;font-size:200px;font-weight:700;line-height:1;color:rgba(255,255,255,0.018);pointer-events:none;user-select:none; }
 
-    .hero-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; letter-spacing: 0.28em;
-      color: var(--violet); text-transform: uppercase;
-      margin-bottom: 20px;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: inline-block; width: 32px; height: 1px;
-      background: var(--violet);
-    }
+    /* ═══ SECTION WRAPPER ═══ */
+    .sec-wrap { position:relative;z-index:10;padding:0 44px 110px; }
+    .sec-head { display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--border);padding-top:26px;margin-bottom:48px; }
+    .sec-num { font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase; }
+    .sec-title { font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,46px);font-weight:400;color:var(--text); }
+    .sec-title em { font-style:italic;color:var(--violet); }
+    .sec-tag { font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase; }
 
-    .hero-h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(64px, 9vw, 128px);
-      font-weight: 700; line-height: 0.92;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .hero-h1 em {
-      font-style: italic;
-      background: linear-gradient(135deg, var(--violet) 0%, var(--cyan) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-sub-row {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      margin-top: 36px; gap: 32px; flex-wrap: wrap;
-    }
-    .hero-sub {
-      font-size: 14px; color: var(--muted2); line-height: 1.65;
-      max-width: 420px; font-weight: 300;
-    }
-
-    .hero-scroll-cue {
-      display: flex; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px; letter-spacing: 0.2em;
-      color: var(--muted); text-transform: uppercase;
-      animation: bounce-down 2s ease-in-out infinite;
-    }
-    .hero-scroll-cue svg { width: 14px; height: 14px; opacity: 0.5; }
-    @keyframes bounce-down {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(6px); }
-    }
-
-    .hero-corner-tag {
-      position: absolute; top: 120px; right: 48px;
-      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
-    }
-    .corner-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 160px; font-weight: 700; line-height: 1;
-      color: rgba(255,255,255,0.025);
-      pointer-events: none; user-select: none;
-    }
-    .corner-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px; letter-spacing: 0.22em;
-      color: var(--muted); text-transform: uppercase;
-    }
+    /* ═══ REVEAL ═══ */
+    .reveal { opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in-view { opacity:1;transform:none; }
+    .rd1{transition-delay:.1s} .rd2{transition-delay:.2s} .rd3{transition-delay:.3s} .rd4{transition-delay:.4s}
 
     /* ═══════════════════════════════════════════════════
-       SECTION WRAPPER
+       FORGE STUDIO — full-width immersive layout
     ═══════════════════════════════════════════════════ */
-    .section-wrap {
-      position: relative; z-index: 10;
-      padding: 0 48px 120px;
+    .forge-wrap {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1px;
+      border:1px solid var(--border);
+      border-radius:20px;
+      overflow:hidden;
+      background:var(--border);
+      min-height:720px;
     }
+    @media(max-width:1080px){ .forge-wrap{grid-template-columns:1fr;min-height:auto;} }
 
-    .section-header {
-      display: flex; align-items: baseline; justify-content: space-between;
-      border-top: 1px solid var(--border);
-      padding-top: 28px; margin-bottom: 56px;
+    /* ── LEFT FORGE PANEL ── */
+    .forge-left {
+      position:relative;
+      background:#000;
+      overflow:hidden;
+      display:flex;flex-direction:column;
     }
-    .section-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; letter-spacing: 0.22em;
-      color: var(--muted); text-transform: uppercase;
+    /* perspective grid canvas background */
+    #forge-canvas {
+      position:absolute;inset:0;width:100%;height:100%;
+      pointer-events:none;z-index:0;
     }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 3.5vw, 48px);
-      font-weight: 400; color: var(--text);
+    /* scanline overlay */
+    .forge-left::before {
+      content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.12) 2px,rgba(0,0,0,0.12) 4px);
     }
-    .section-title em { font-style: italic; color: var(--violet); }
-    .section-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px; letter-spacing: 0.22em;
-      color: var(--muted); text-transform: uppercase;
-    }
+    .forge-content { position:relative;z-index:2;padding:28px;display:flex;flex-direction:column;flex:1; }
 
-    /* ═══════════════════════════════════════════════════
-       SCROLL REVEAL
-    ═══════════════════════════════════════════════════ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s cubic-bezier(.2,.8,.2,1),
-                  transform 0.7s cubic-bezier(.2,.8,.2,1);
+    /* forge top bar */
+    .forge-topbar {
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
     }
-    .reveal.in-view {
-      opacity: 1; transform: none;
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
+    .forge-eyebrow { font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--violet); }
+    .forge-mode-toggle { display:flex;gap:2px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:999px;padding:3px; }
+    .forge-mode-btn { background:transparent;border:none;color:var(--muted);padding:5px 14px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s ease; }
+    .forge-mode-btn.active { background:rgba(167,139,250,0.15);color:var(--violet);border:1px solid rgba(167,139,250,0.3); }
 
-    /* ═══════════════════════════════════════════════════
-       GLASS CARD
-    ═══════════════════════════════════════════════════ */
-    .glass {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      backdrop-filter: blur(16px) saturate(1.2);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    /* capability holographic chips */
+    .cap-hex-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+      gap:8px;
+      margin-bottom:22px;
     }
-    .glass:hover {
-      border-color: rgba(255,255,255,0.12);
-      box-shadow: 0 0 40px rgba(167,139,250,0.06);
+    .cap-hex {
+      position:relative;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:14px;
+      padding:14px 12px 12px;
+      cursor:pointer;
+      background:rgba(255,255,255,0.015);
+      overflow:hidden;
+      user-select:none;
+      transition:border-color .3s, box-shadow .3s, transform .25s cubic-bezier(.2,.8,.2,1);
     }
+    /* shimmer sweep on hover */
+    .cap-hex::before {
+      content:'';
+      position:absolute;top:0;left:-100%;width:60%;height:100%;
+      background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.07) 50%,transparent 60%);
+      transition:left .4s ease;pointer-events:none;
+    }
+    .cap-hex:hover::before { left:160%; }
+    .cap-hex:hover { transform:translateY(-3px) scale(1.02); }
 
-    /* ═══════════════════════════════════════════════════
-       LAUNCH STUDIO LAYOUT
-    ═══════════════════════════════════════════════════ */
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: start;
+    /* corner accent line */
+    .cap-hex::after {
+      content:'';position:absolute;top:0;left:0;width:30px;height:2px;
+      background:linear-gradient(90deg,var(--cyan),transparent);
+      border-radius:0 0 2px 0;
+      opacity:.35;transition:opacity .3s,width .3s;
     }
-    @media (max-width: 1024px) { .studio-grid { grid-template-columns: 1fr; } }
+    .cap-hex:hover::after { opacity:.8;width:50px; }
 
-    .card-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--cyan);
-      margin-bottom: 4px;
-    }
-    .card-title {
-      font-size: 18px; font-weight: 600; margin-bottom: 20px;
-    }
+    /* states */
+    .cap-hex[data-state="req"] { border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.06);box-shadow:0 0 18px rgba(52,211,153,.08) inset; }
+    .cap-hex[data-state="req"]::after { background:linear-gradient(90deg,var(--emerald),transparent);opacity:.6; }
+    .cap-hex[data-state="exc"] { border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.06);box-shadow:0 0 18px rgba(251,113,133,.08) inset; }
+    .cap-hex[data-state="exc"]::after { background:linear-gradient(90deg,var(--rose),transparent);opacity:.6; }
 
-    /* mode toggle */
-    .mode-toggle {
-      display: inline-flex;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 999px; padding: 3px;
-      margin-bottom: 24px; gap: 2px;
+    .cap-hex-name { font-size:12px;font-weight:600;display:block;margin-bottom:10px;letter-spacing:.01em; }
+    .cap-hex-foot { display:flex;justify-content:space-between;align-items:center; }
+    .cap-hex-cost { font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted); }
+    .cap-hex-ind {
+      width:18px;height:18px;border-radius:50%;
+      border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.05em;
+      transition:all .3s;color:var(--muted);background:transparent;
     }
-    .mode-btn {
-      background: transparent; border: none; color: var(--muted);
-      padding: 7px 18px; border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; letter-spacing: 0.1em;
-      text-transform: uppercase; cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .mode-btn.active {
-      background: var(--violet-dim);
-      color: var(--violet); border: 1px solid var(--border-hi);
-    }
+    .cap-hex[data-state="req"] .cap-hex-ind { border-color:var(--emerald);background:rgba(52,211,153,.15);color:var(--emerald);box-shadow:0 0 8px rgba(52,211,153,.3); }
+    .cap-hex[data-state="exc"] .cap-hex-ind { border-color:var(--rose);background:rgba(251,113,133,.15);color:var(--rose);box-shadow:0 0 8px rgba(251,113,133,.3); }
 
-    /* capability gallery */
-    .cap-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 8px; margin-bottom: 24px;
-    }
-    .cap-pill {
-      position: relative;
-      border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px 12px;
-      cursor: pointer;
-      background: rgba(255,255,255,0.015);
-      transition: all 0.25s cubic-bezier(.2,.8,.2,1);
-      overflow: hidden;
-      user-select: none;
-    }
-    .cap-pill::before {
-      content: '';
-      position: absolute; inset: 0;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      border-radius: inherit;
-    }
-    .cap-pill:hover { transform: translateY(-2px); }
-    .cap-pill[data-state="req"] {
-      border-color: rgba(52,211,153,0.5);
-      background: rgba(52,211,153,0.07);
-    }
-    .cap-pill[data-state="exc"] {
-      border-color: rgba(251,113,133,0.5);
-      background: rgba(251,113,133,0.07);
-    }
-    .cap-pill[data-state="req"] .cap-state-dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    .cap-pill[data-state="exc"] .cap-state-dot { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
-    .cap-name {
-      font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;
-    }
-    .cap-footer {
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .cap-cost {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; color: var(--muted);
-    }
-    .cap-state-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--border);
-      transition: all 0.3s ease;
-    }
-
-    /* form grid */
-    .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--muted);
-      margin-bottom: 6px;
+    /* form fields */
+    .forge-fields { flex:1;display:flex;flex-direction:column;gap:0; }
+    .fields-grid-3 { display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px; }
+    .fields-grid-2 { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px; }
+    .field-g label {
+      display:block;font-family:'JetBrains Mono',monospace;font-size:8px;
+      letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;
     }
     input, textarea, select {
-      width: 100%;
-      background: rgba(0,0,0,0.6);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 14px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      -webkit-appearance: none;
+      width:100%;background:rgba(0,0,0,0.65);color:var(--text);
+      border:1px solid rgba(255,255,255,0.07);border-radius:9px;
+      padding:9px 12px;font-family:'Space Grotesk',sans-serif;font-size:13px;
+      outline:none;transition:border-color .25s,box-shadow .25s;
     }
-    input:focus, textarea:focus, select:focus {
-      border-color: rgba(167,139,250,0.5);
-      box-shadow: 0 0 0 3px rgba(167,139,250,0.08);
+    input:focus,textarea:focus,select:focus {
+      border-color:rgba(167,139,250,.5);
+      box-shadow:0 0 0 3px rgba(167,139,250,.07);
     }
-    textarea { resize: none; line-height: 1.6; }
+    textarea { resize:none;line-height:1.6; }
+
+    /* AI prompt panel */
+    #panel-ai { display:none; }
+
+    /* forge button */
+    .forge-btn-wrap { margin-top:16px; }
+    .btn-forge {
+      position:relative;width:100%;padding:15px 20px;
+      border:none;border-radius:12px;cursor:pointer;overflow:hidden;
+      background:linear-gradient(135deg,rgba(167,139,250,0.9) 0%,rgba(103,232,249,0.85) 100%);
+      color:#000;font-family:'Space Grotesk',sans-serif;
+      font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+      transition:transform .2s,box-shadow .3s,opacity .2s;
+    }
+    .btn-forge::before {
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+      opacity:0;transition:opacity .2s;
+    }
+    .btn-forge:hover { transform:translateY(-2px);box-shadow:0 8px 40px rgba(167,139,250,.4); }
+    .btn-forge:hover::before { opacity:1; }
+    .btn-forge:disabled { opacity:.35;cursor:not-allowed;transform:none;box-shadow:none; }
+    /* forge running animation */
+    .btn-forge.running {
+      animation:forge-pulse 1s ease-in-out infinite;
+      background:linear-gradient(135deg,rgba(103,232,249,0.9),rgba(167,139,250,0.9));
+    }
+    @keyframes forge-pulse { 0%,100%{box-shadow:0 0 20px rgba(167,139,250,.3)} 50%{box-shadow:0 0 50px rgba(103,232,249,.55)} }
+
+    /* ── RIGHT PLAN PANEL ── */
+    .forge-right {
+      position:relative;background:#000;overflow:hidden;
+      display:flex;flex-direction:column;
+    }
+    /* orbit canvas */
+    #orbit-canvas {
+      position:absolute;inset:0;width:100%;height:100%;
+      pointer-events:none;z-index:0;
+    }
+    .forge-right-content { position:relative;z-index:2;padding:28px;display:flex;flex-direction:column;flex:1; }
+
+    .plan-topbar { display:flex;align-items:center;justify-content:space-between;margin-bottom:20px; }
+    .plan-eyebrow { font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan); }
+    .plan-badge {
+      font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;
+      color:var(--muted);border:1px solid var(--border);border-radius:999px;
+      padding:4px 10px;text-transform:uppercase;transition:all .4s;
+    }
+    .plan-badge.live { border-color:rgba(52,211,153,.4);color:var(--emerald);background:rgba(52,211,153,.06); }
+    .plan-badge.error { border-color:rgba(251,113,133,.4);color:var(--rose);background:rgba(251,113,133,.06); }
+
+    /* empty state */
+    .plan-idle {
+      flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:40px 24px;
+    }
+    .idle-rings {
+      position:relative;width:120px;height:120px;margin:0 auto 28px;
+    }
+    .idle-ring {
+      position:absolute;border-radius:50%;border:1px solid;
+      animation:ring-spin linear infinite;
+    }
+    .idle-ring:nth-child(1){inset:0;border-color:rgba(167,139,250,.15);animation-duration:12s;}
+    .idle-ring:nth-child(2){inset:12px;border-color:rgba(103,232,249,.12);animation-duration:9s;animation-direction:reverse;}
+    .idle-ring:nth-child(3){inset:24px;border-color:rgba(52,211,153,.1);animation-duration:6s;}
+    .idle-ring:nth-child(4){inset:36px;border-color:rgba(255,255,255,.06);animation-duration:4s;animation-direction:reverse;}
+    .idle-core {
+      position:absolute;inset:46px;border-radius:50%;
+      background:radial-gradient(circle,rgba(167,139,250,.12),transparent 70%);
+      border:1px solid rgba(167,139,250,.2);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'JetBrains Mono',monospace;font-size:16px;color:rgba(167,139,250,.4);
+    }
+    @keyframes ring-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .idle-text { font-size:12px;color:var(--muted);line-height:1.6;max-width:220px;margin:0 auto; }
+    .idle-text strong { color:var(--muted2);font-weight:500; }
+
+    /* plan result */
+    #plan-output { display:none;flex-direction:column;gap:14px;flex:1; }
+
+    /* HUD stats */
+    .hud-row { display:grid;grid-template-columns:repeat(3,1fr);gap:8px; }
+    .hud-cell {
+      border:1px solid var(--border);border-radius:12px;padding:14px 12px;
+      background:rgba(255,255,255,0.018);position:relative;overflow:hidden;
+    }
+    .hud-cell::before {
+      content:'';position:absolute;top:0;left:0;right:0;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+    }
+    .hud-label { font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px; }
+    .hud-val { font-size:19px;font-weight:700;display:block;font-family:'Space Grotesk',sans-serif; }
+    .hud-cell.hud-margin .hud-val { color:var(--emerald);text-shadow:0 0 20px rgba(52,211,153,.3); }
+
+    /* dep graph — full-width cinematic */
+    .dep-graph-panel {
+      border:1px solid var(--border);border-radius:12px;overflow:hidden;
+      background:rgba(0,0,0,.55);position:relative;
+    }
+    .dep-graph-panel canvas { display:block;width:100%;height:160px; }
+    .dep-graph-label {
+      position:absolute;top:8px;left:12px;
+      font-family:'JetBrains Mono',monospace;font-size:8px;
+      letter-spacing:.18em;color:var(--muted);text-transform:uppercase;
+    }
+
+    /* diff ops */
+    .ops-list { display:flex;flex-direction:column;gap:5px;max-height:160px;overflow-y:auto; }
+    .ops-list::-webkit-scrollbar{width:3px} .ops-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
+    .op-row {
+      font-family:'JetBrains Mono',monospace;font-size:10px;padding:9px 12px;
+      border-left:2px solid var(--cyan);background:rgba(103,232,249,.035);
+      border-radius:0 9px 9px 0;color:var(--text);
+      display:flex;align-items:center;gap:8px;
+      animation:op-in .4s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes op-in { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:none} }
+    .op-action { color:var(--cyan);font-weight:600;font-size:9px;letter-spacing:.1em;min-width:48px; }
+
+    /* vault */
+    .vault-panel {
+      border:1px solid rgba(251,191,36,.25);border-radius:14px;padding:18px;
+      background:rgba(251,191,36,.025);position:relative;overflow:hidden;
+    }
+    .vault-panel::before {
+      content:'⬡';position:absolute;right:14px;top:10px;
+      font-size:52px;color:rgba(251,191,36,.05);pointer-events:none;
+    }
+    .vault-eyebrow { font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;display:flex;align-items:center;gap:8px; }
+    .vault-eyebrow::before { content:'';width:16px;height:1px;background:var(--amber);display:inline-block; }
+    .vault-desc { font-size:12px;color:var(--muted2);margin-bottom:12px;line-height:1.5; }
+    .vault-phrase { font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--amber);font-weight:700;letter-spacing:.04em; }
+    .vault-input-row { display:flex;gap:8px;margin-top:12px; }
+    .vault-input-row input { font-family:'JetBrains Mono',monospace;font-size:12px; }
 
     /* buttons */
-    .btn-primary {
-      display: block; width: 100%; padding: 15px 20px;
-      border: none; border-radius: 12px; cursor: pointer;
-      background: linear-gradient(135deg, var(--violet) 0%, var(--cyan) 100%);
-      color: #000; font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase;
-      position: relative; overflow: hidden;
-      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.3s ease;
-    }
-    .btn-primary::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: rgba(255,255,255,0); 
-      transition: background 0.2s ease;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(167,139,250,0.35);
-    }
-    .btn-primary:hover::after { background: rgba(255,255,255,0.08); }
-    .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
-
     .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted2); padding: 9px 18px;
-      border-radius: 10px; cursor: pointer;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: all 0.25s ease;
-      white-space: nowrap;
+      background:transparent;border:1px solid var(--border);color:var(--muted2);
+      padding:9px 16px;border-radius:9px;cursor:pointer;
+      font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+      transition:all .25s ease;white-space:nowrap;
     }
-    .btn-ghost:hover {
-      border-color: var(--cyan); color: var(--cyan);
-      box-shadow: 0 0 16px rgba(103,232,249,0.1);
-    }
-    .btn-ghost.danger:hover {
-      border-color: var(--rose); color: var(--rose);
-      box-shadow: 0 0 16px rgba(251,113,133,0.1);
-    }
+    .btn-ghost:hover { border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px rgba(103,232,249,.1); }
+    .btn-ghost.danger:hover { border-color:var(--rose);color:var(--rose);box-shadow:0 0 14px rgba(251,113,133,.1); }
 
-    /* plan output side */
-    .plan-empty {
-      display: flex; flex-direction: column; align-items: center;
-      justify-content: center; padding: 72px 32px;
-      text-align: center;
-    }
-    .plan-empty-icon {
-      width: 56px; height: 56px; border-radius: 16px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 20px;
-    }
-    .plan-empty p {
-      font-size: 13px; color: var(--muted); line-height: 1.6;
-    }
+    /* alert */
+    .alert { border-radius:11px;padding:13px 16px;font-size:12px;line-height:1.55;
+              border:1px solid var(--rose);background:rgba(251,113,133,.08);color:#fecdd3;margin-top:12px; }
+    .alert.ok { border-color:var(--emerald);background:rgba(52,211,153,.08);color:#d1fae5; }
+    .hidden { display:none!important; }
 
-    /* dep graph svg */
-    .dep-graph-wrap {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(0,0,0,0.5);
-      overflow: hidden; margin-bottom: 18px;
-    }
-    .dep-graph-wrap svg { display: block; width: 100%; height: 140px; }
-
-    /* stat strip */
-    .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; }
-    .stat-cell {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
-    }
-    .stat-cell small {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--muted); display: block;
-      margin-bottom: 6px;
-    }
-    .stat-cell strong { font-size: 20px; font-weight: 700; display: block; }
-
-    /* diff list */
-    .diff-list {
-      list-style: none;
-      margin-bottom: 18px;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .diff-list li {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; padding: 10px 14px;
-      border-left: 2px solid var(--cyan);
-      background: rgba(103,232,249,0.04);
-      border-radius: 0 10px 10px 0;
-      color: var(--text);
-    }
-
-    /* approval vault */
-    .vault-box {
-      border: 1px solid rgba(251,191,36,0.3);
-      border-radius: 14px; padding: 20px;
-      background: rgba(251,191,36,0.03);
-    }
-    .vault-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; letter-spacing: 0.16em;
-      color: var(--amber); text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .vault-phrase {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px; color: var(--amber); font-weight: 700;
-      display: inline-block; margin-bottom: 12px;
-    }
-    .vault-row { display: flex; gap: 10px; }
-    .vault-row input {
-      flex: 1;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-    }
-
-    /* alert banners */
-    .alert {
-      border-radius: 12px; padding: 14px 18px;
-      font-size: 13px; line-height: 1.55;
-      border: 1px solid var(--rose);
-      background: var(--rose-dim); color: #fecdd3;
-      margin-top: 14px;
-    }
-    .alert.ok {
-      border-color: var(--emerald);
-      background: var(--emerald-dim); color: #d1fae5;
-    }
-    .hidden { display: none !important; }
-
-    /* ═══════════════════════════════════════════════════
-       CUSTOMER MARKETPLACE
-    ═══════════════════════════════════════════════════ */
+    /* ═══ MARKET / CUSTOMER SPACE ═══ */
     .identity-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--r); padding: 20px 24px;
-      background: var(--surface2); margin-bottom: 24px;
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+      border:1px solid var(--border);border-radius:var(--r);padding:18px 22px;
+      background:rgba(255,255,255,0.02);margin-bottom:20px;
     }
-    .identity-info {}
-    .identity-info .id-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--violet);
-      margin-bottom: 4px;
-    }
-    .identity-info .id-desc { font-size: 13px; color: var(--muted); }
+    .id-label { font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);margin-bottom:3px; }
+    .id-desc { font-size:12px;color:var(--muted); }
+    .market-grid { display:grid;grid-template-columns:1fr 1fr;gap:18px; }
+    @media(max-width:900px){.market-grid{grid-template-columns:1fr}}
+    .glass { background:rgba(8,9,14,.88);border:1px solid var(--border);border-radius:var(--r);backdrop-filter:blur(16px);transition:border-color .3s,box-shadow .3s; }
+    .glass:hover { border-color:rgba(255,255,255,.1);box-shadow:0 0 36px rgba(167,139,250,.05); }
+    .glass-pad { padding:26px; }
+    .card-eyebrow { font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px; }
+    .card-title { font-size:17px;font-weight:600;margin-bottom:18px; }
+    .offer-card { border:1px solid var(--border);border-radius:13px;padding:16px;background:rgba(255,255,255,.018);transition:border-color .25s,transform .25s;margin-bottom:9px; }
+    .offer-card:hover { border-color:rgba(255,255,255,.1);transform:translateY(-2px); }
+    .offer-top { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px; }
+    .offer-name { font-size:14px;font-weight:600; }
+    .offer-price { font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--emerald);font-weight:700; }
+    .offer-mods { font-size:10px;color:var(--muted);margin-bottom:12px;font-family:'JetBrains Mono',monospace; }
+    .offer-active { font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--emerald);display:flex;align-items:center;gap:6px; }
+    .offer-active::before { content:'';width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);display:block; }
+    .ws-out { font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;padding:14px;background:rgba(0,0,0,.6);border:1px solid var(--border);border-radius:9px;margin-top:12px;white-space:pre-wrap;max-height:200px;overflow-y:auto;color:var(--muted2); }
+    .ws-btns { display:flex;gap:7px;margin-top:12px;flex-wrap:wrap; }
 
-    .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 900px) { .market-grid { grid-template-columns: 1fr; } }
+    /* ═══ FOOTER ═══ */
+    footer { position:relative;z-index:10;border-top:1px solid var(--border);padding:28px 44px;display:flex;align-items:center;justify-content:space-between; }
+    .foot-l,.foot-r { font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase; }
 
-    .offer-card {
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
-      background: rgba(255,255,255,0.02);
-      transition: border-color 0.25s ease, transform 0.25s ease;
-      margin-bottom: 10px;
-    }
-    .offer-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-2px); }
-    .offer-top {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      margin-bottom: 10px;
-    }
-    .offer-name { font-size: 15px; font-weight: 600; }
-    .offer-price {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px; color: var(--emerald); font-weight: 700;
-    }
-    .offer-mods {
-      font-size: 11px; color: var(--muted); margin-bottom: 14px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .offer-active-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; color: var(--emerald); letter-spacing: 0.1em;
-      text-transform: uppercase;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .offer-active-badge::before {
-      content: '';
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
+    ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
 
-    .ws-output {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; line-height: 1.6;
-      padding: 16px;
-      background: rgba(0,0,0,0.6);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 14px;
-      white-space: pre-wrap;
-      max-height: 220px;
-      overflow-y: auto;
-      color: var(--muted2);
-    }
-    .ws-btn-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-
-    /* ═══════════════════════════════════════════════════
-       FOOTER
-    ═══════════════════════════════════════════════════ */
-    footer {
-      position: relative; z-index: 10;
-      border-top: 1px solid var(--border);
-      padding: 32px 48px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    footer .foot-left {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; letter-spacing: 0.16em;
-      color: var(--muted); text-transform: uppercase;
-    }
-    footer .foot-right {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px; color: var(--muted); letter-spacing: 0.08em;
-    }
-
-    /* ═══════════════════════════════════════════════════
-       CURSOR GLOW
-    ═══════════════════════════════════════════════════ */
-    #cursor-glow {
-      position: fixed; width: 320px; height: 320px;
-      border-radius: 50%;
-      pointer-events: none; z-index: 2;
-      background: radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 70%);
-      transform: translate(-50%, -50%);
-      transition: left 0.08s linear, top 0.08s linear;
-      will-change: left, top;
-    }
-
-    /* scrollbar */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
-
-    @media (max-width: 768px) {
-      nav { padding: 16px 20px; }
-      .hero { padding: 0 20px 60px; }
-      .section-wrap { padding: 0 20px 80px; }
-      footer { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
-      .hero-corner-tag { display: none; }
+    @media(max-width:768px){
+      nav{padding:14px 18px} .hero{padding:0 18px 56px} .sec-wrap{padding:0 18px 72px}
+      footer{padding:20px 18px;flex-direction:column;gap:10px;text-align:center}
+      .hero-corner{display:none}
     }
   </style>
 </head>
 <body>
 
-<!-- Ambient & Particle Layer -->
-<div id="ambient">
-  <div class="amb-orb"></div>
-  <div class="amb-orb"></div>
-  <div class="amb-orb"></div>
-</div>
-<canvas id="particle-canvas"></canvas>
-<div id="cursor-glow"></div>
+<div id="ambient"><div class="amb"></div><div class="amb"></div><div class="amb"></div></div>
+<div id="cg"></div>
 
-<!-- ═══════════════════════════════════════════════════
-     NAV
-═══════════════════════════════════════════════════ -->
+<!-- ══════════════ NAV ══════════════ -->
 <nav id="main-nav">
   <div class="nav-brand">
-    <span class="wordmark">KILN</span>
-    <span class="submark">Commercial Launch OS · Flagsmith</span>
+    <span class="wm">KILN</span>
+    <span class="sm">Commercial Launch OS · Flagsmith</span>
   </div>
   <div class="nav-tabs">
     <button class="nav-tab active" id="nav-studio" onclick="switchTab('studio')">01 / Studio</button>
     <button class="nav-tab" id="nav-market" onclick="switchTab('market')">02 / Market</button>
   </div>
-  <div class="nav-status">
-    <div class="status-dot"></div>
+  <div class="nav-live">
+    <div class="live-dot"></div>
     <span id="sys-status">SYSTEM LIVE</span>
   </div>
 </nav>
 
-<!-- ═══════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════ -->
+<!-- ══════════════ HERO ══════════════ -->
 <div class="hero">
-  <div class="hero-corner-tag">
-    <div class="corner-num">K</div>
-    <div class="corner-label">Commercial Launch OS</div>
+  <div class="hero-corner">
+    <div class="corner-bg-k">K</div>
   </div>
-
-  <div class="hero-eyebrow reveal">
-    Commercial Product Launch Intelligence
-  </div>
-  <h1 class="hero-h1 reveal reveal-delay-1">
-    Launch<br/><em>Without</em><br/>Limits.
-  </h1>
+  <div class="hero-eyebrow reveal">Commercial Product Launch Intelligence</div>
+  <h1 class="hero-h1 reveal rd1">Launch<br/><em>Without</em><br/>Limits.</h1>
   <div class="hero-sub-row">
-    <p class="hero-sub reveal reveal-delay-2">
-      Compose commercial bundles from live capabilities. Kiln compiles dependencies, verifies unit economics, stages Flagsmith rules, and waits for your explicit approval before writing a single flag.
-    </p>
-    <div class="hero-scroll-cue reveal reveal-delay-3">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" d="M12 5v14M5 12l7 7 7-7"/>
-      </svg>
+    <p class="hero-sub reveal rd2">Compose commercial bundles from live capabilities. Kiln compiles dependencies, verifies unit economics, stages Flagsmith rules, and waits for explicit approval.</p>
+    <div class="hero-scroll reveal rd3">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M12 5v14M5 12l7 7 7-7"/></svg>
       Scroll to explore
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════
-     TAB: LAUNCH STUDIO
-═══════════════════════════════════════════════════ -->
+<!-- ══════════════ TAB: STUDIO ══════════════ -->
 <section id="tab-studio">
-  <div class="section-wrap">
-    <div class="section-header reveal">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
       <div>
-        <div class="section-num">01 — LAUNCH STUDIO</div>
-        <h2 class="section-title">Forge a <em>Product</em></h2>
+        <div class="sec-num">01 — LAUNCH STUDIO</div>
+        <h2 class="sec-title">Forge a <em>Product</em></h2>
       </div>
-      <div class="section-tag">READ-ONLY PLANNER</div>
+      <div class="sec-tag">READ-ONLY PLANNER</div>
     </div>
 
-    <div class="studio-grid">
-      <!-- LEFT: Preference & Intent Forge -->
-      <div class="glass reveal reveal-delay-1" style="padding: 28px;">
-        <div class="card-label">Preference &amp; Intent Forge</div>
-        <div class="card-title">Configure your bundle</div>
+    <!-- IMMERSIVE FORGE PANEL -->
+    <div class="forge-wrap reveal rd1">
 
-        <div class="mode-toggle">
-          <button class="mode-btn active" id="m-pref" onclick="setMode('pref')">Preference</button>
-          <button class="mode-btn" id="m-ai" onclick="setMode('ai')">AI Intent</button>
+      <!-- LEFT: Configure -->
+      <div class="forge-left">
+        <canvas id="forge-canvas"></canvas>
+        <div class="forge-content">
+          <div class="forge-topbar">
+            <div class="forge-eyebrow">Preference &amp; Intent Forge</div>
+            <div class="forge-mode-toggle">
+              <button class="forge-mode-btn active" id="m-pref" onclick="setMode('pref')">Preference</button>
+              <button class="forge-mode-btn" id="m-ai" onclick="setMode('ai')">AI Intent</button>
+            </div>
+          </div>
+
+          <!-- PREFERENCE -->
+          <div id="panel-pref">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.14em;color:var(--muted);margin-bottom:12px;text-transform:uppercase;">
+              Click to cycle → <span style="color:var(--emerald)">INCL</span> → <span style="color:var(--rose)">EXCL</span> → NEUTRAL
+            </div>
+            <div class="cap-hex-grid" id="cap-grid"></div>
+
+            <div class="fields-grid-3">
+              <div class="field-g"><label>Product Name</label><input id="p-name" value="AI Business Starter"/></div>
+              <div class="field-g"><label>Price ₹/mo</label><input id="p-price" type="number" value="2499"/></div>
+              <div class="field-g"><label>Min Margin %</label><input id="p-margin" type="number" value="30"/></div>
+            </div>
+            <div class="fields-grid-3">
+              <div class="field-g"><label>Storage GB</label><input id="p-storage" type="number" value="10"/></div>
+              <div class="field-g"><label>Team Seats</label><input id="p-seats" type="number" value="5"/></div>
+              <div class="field-g"><label>Rollout %</label><input id="p-rollout" type="number" value="10"/></div>
+            </div>
+            <div class="fields-grid-2">
+              <div class="field-g"><label>Country</label><input id="p-country" value="IN"/></div>
+              <div class="field-g"><label>Account Type</label><input id="p-acct" value="SMB"/></div>
+            </div>
+          </div>
+
+          <!-- AI INTENT -->
+          <div id="panel-ai">
+            <div class="field-g">
+              <label>Natural-Language Commercial Intent</label>
+              <textarea id="ai-prompt" rows="8">Launch AI Business Starter at ₹2,499/month for Indian SMBs with basic chat, document analysis, 10 GB storage, 5 team seats, exclude premium models, require 30% margin, and roll out to 10% of eligible prospects.</textarea>
+            </div>
+          </div>
+
+          <div class="forge-btn-wrap">
+            <button class="btn-forge" id="btn-forge" onclick="forgePlan()">
+              ⚡ Forge &amp; Verify Bundle
+            </button>
+          </div>
         </div>
-
-        <!-- PREFERENCE PANEL -->
-        <div id="panel-pref">
-          <div style="font-size:11px; color:var(--muted); margin-bottom:14px; font-family:'JetBrains Mono',monospace; letter-spacing:0.08em;">
-            Click capabilities → <span style="color:var(--emerald);">INCL</span> → <span style="color:var(--rose);">EXCL</span> → NEUTRAL
-          </div>
-          <div class="cap-gallery" id="cap-grid"></div>
-
-          <div class="form-row">
-            <div class="field"><label>Product Name</label><input id="p-name" value="AI Business Starter" /></div>
-            <div class="field"><label>Price ₹/mo</label><input id="p-price" type="number" value="2499" /></div>
-            <div class="field"><label>Min Margin %</label><input id="p-margin" type="number" value="30" /></div>
-          </div>
-          <div class="form-row">
-            <div class="field"><label>Storage GB</label><input id="p-storage" type="number" value="10" /></div>
-            <div class="field"><label>Team Seats</label><input id="p-seats" type="number" value="5" /></div>
-            <div class="field"><label>Rollout %</label><input id="p-rollout" type="number" value="10" /></div>
-          </div>
-          <div class="form-row-2">
-            <div class="field"><label>Country</label><input id="p-country" value="IN" /></div>
-            <div class="field"><label>Account Type</label><input id="p-acct" value="SMB" /></div>
-          </div>
-        </div>
-
-        <!-- AI PANEL -->
-        <div id="panel-ai" class="hidden">
-          <div class="field">
-            <label>Natural-Language Commercial Intent</label>
-            <textarea id="ai-prompt" rows="7">Launch AI Business Starter at ₹2,499/month for Indian SMBs with basic chat, document analysis, 10 GB storage, 5 team seats, exclude premium models, require 30% margin, and roll out to 10% of eligible prospects.</textarea>
-          </div>
-        </div>
-
-        <button class="btn-primary" id="btn-forge" onclick="forgePlan()">
-          Forge &amp; Verify Bundle
-        </button>
       </div>
 
-      <!-- RIGHT: Compiled Gallery & Approval Gate -->
-      <div class="glass reveal reveal-delay-2" style="padding: 28px;">
-        <div class="card-label">Compiled Gallery &amp; Approval Gate</div>
-        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
-          <span>Launch Plan</span>
-          <span class="mono" id="plan-badge" style="font-size:11px;letter-spacing:0.14em;color:var(--muted);">IDLE</span>
+      <!-- RIGHT: Plan output -->
+      <div class="forge-right">
+        <canvas id="orbit-canvas"></canvas>
+        <div class="forge-right-content">
+          <div class="plan-topbar">
+            <div class="plan-eyebrow">Compiled Gallery &amp; Approval Gate</div>
+            <div class="plan-badge" id="plan-badge">IDLE</div>
+          </div>
+
+          <!-- IDLE STATE -->
+          <div id="plan-idle-state" class="plan-idle">
+            <div class="idle-rings">
+              <div class="idle-ring"></div>
+              <div class="idle-ring"></div>
+              <div class="idle-ring"></div>
+              <div class="idle-ring"></div>
+              <div class="idle-core">⬡</div>
+            </div>
+            <div class="idle-text">Configure preferences and click <strong>Forge &amp; Verify Bundle</strong> to compile your product manifest.</div>
+          </div>
+
+          <!-- PLAN RESULT -->
+          <div id="plan-output">
+            <!-- HUD stats -->
+            <div class="hud-row">
+              <div class="hud-cell"><span class="hud-label">Price</span><span class="hud-val" id="out-price">—</span></div>
+              <div class="hud-cell"><span class="hud-label">Synthetic Cost</span><span class="hud-val" id="out-cost">—</span></div>
+              <div class="hud-cell hud-margin"><span class="hud-label">Margin</span><span class="hud-val" id="out-margin">—</span></div>
+            </div>
+
+            <!-- Animated dep graph -->
+            <div class="dep-graph-panel">
+              <div class="dep-graph-label">Module Dependency Graph</div>
+              <canvas id="dep-canvas" height="160"></canvas>
+            </div>
+
+            <!-- Ops -->
+            <div class="ops-list" id="diff-list"></div>
+
+            <!-- Vault -->
+            <div class="vault-panel" id="approve-box">
+              <div class="vault-eyebrow">Approval Vault — Flagsmith Write Authorization</div>
+              <div class="vault-desc">
+                Type <span class="vault-phrase" id="expected-phrase">APPROVE</span> to authorize Flagsmith writes &amp; 400-tenant matrix check:
+              </div>
+              <div class="vault-input-row">
+                <input id="approve-input" class="mono" placeholder="APPROVE xxxxxxxx"/>
+                <button class="btn-ghost" id="btn-approve" onclick="approvePlan()">Authorize</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="plan-alert"></div>
         </div>
-
-        <!-- EMPTY STATE -->
-        <div id="plan-empty" class="plan-empty">
-          <div class="plan-empty-icon">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333" stroke-width="1.5">
-              <path stroke-linecap="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-            </svg>
-          </div>
-          <p>Select preferences and click <strong>Forge &amp; Verify Bundle</strong> to compile your product manifest.</p>
-        </div>
-
-        <!-- PLAN OUTPUT -->
-        <div id="plan-output" class="hidden">
-          <div class="dep-graph-wrap">
-            <svg id="dep-svg" viewBox="0 0 520 140"></svg>
-          </div>
-
-          <div class="stat-row">
-            <div class="stat-cell">
-              <small>Price</small>
-              <strong id="out-price">—</strong>
-            </div>
-            <div class="stat-cell">
-              <small>Synthetic Cost</small>
-              <strong id="out-cost">—</strong>
-            </div>
-            <div class="stat-cell">
-              <small>Margin</small>
-              <strong id="out-margin" style="color:var(--emerald)">—</strong>
-            </div>
-          </div>
-
-          <ul class="diff-list mono" id="diff-list"></ul>
-
-          <div class="vault-box" id="approve-box">
-            <div class="vault-label">⬡ Approval Vault — Flagsmith Write Authorization</div>
-            <div>
-              Type <span class="vault-phrase" id="expected-phrase">APPROVE</span> to authorize Flagsmith writes &amp; 400-tenant matrix check:
-            </div>
-            <div class="vault-row" style="margin-top:12px;">
-              <input id="approve-input" class="mono" placeholder="APPROVE xxxxxxxx" />
-              <button class="btn-ghost" id="btn-approve" onclick="approvePlan()">Authorize</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="plan-alert" class="hidden"></div>
       </div>
-    </div>
+
+    </div><!-- /forge-wrap -->
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════
-     TAB: CUSTOMER MARKETPLACE
-═══════════════════════════════════════════════════ -->
+<!-- ══════════════ TAB: MARKET ══════════════ -->
 <section id="tab-market" class="hidden">
-  <div class="section-wrap">
-    <div class="section-header reveal">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
       <div>
-        <div class="section-num">02 — CUSTOMER SPACE</div>
-        <h2 class="section-title">Entitlement <em>Matrix</em></h2>
+        <div class="sec-num">02 — CUSTOMER SPACE</div>
+        <h2 class="sec-title">Entitlement <em>Matrix</em></h2>
       </div>
-      <div class="section-tag">FLAGSMITH SDK · REAL-TIME</div>
+      <div class="sec-tag">FLAGSMITH SDK · REAL-TIME</div>
     </div>
 
-    <div class="identity-bar reveal reveal-delay-1">
-      <div class="identity-info">
+    <div class="identity-bar reveal rd1">
+      <div>
         <div class="id-label">Synthetic Identity — SDK Evaluation</div>
         <div class="id-desc">Switch customer identities to observe Flagsmith SDK rollout gating in real-time.</div>
       </div>
@@ -893,160 +603,386 @@
     </div>
 
     <div class="market-grid">
-      <div class="glass reveal reveal-delay-2" style="padding:28px;">
-        <div class="card-label">Eligible Offers · Flagsmith SDK</div>
+      <div class="glass glass-pad reveal rd2">
+        <div class="card-eyebrow">Eligible Offers · Flagsmith SDK</div>
         <div class="card-title">Live Catalog</div>
-        <div id="offers-box" style="font-size:13px;color:var(--muted);">Loading...</div>
+        <div id="offers-box" style="font-size:13px;color:var(--muted)">Loading...</div>
       </div>
-
-      <div class="glass reveal reveal-delay-3" style="padding:28px;">
-        <div class="card-label">Gated Sandbox Workspace</div>
+      <div class="glass glass-pad reveal rd3">
+        <div class="card-eyebrow">Gated Sandbox Workspace</div>
         <div class="card-title">Capability Test</div>
-        <div class="field">
+        <div class="field-g">
           <label>Sample Document Text</label>
           <textarea id="ws-text" rows="3">Kiln automates bounded commercial product launches on Flagsmith.</textarea>
         </div>
-        <div class="ws-btn-row">
+        <div class="ws-btns">
           <button class="btn-ghost" onclick="runWs('document_analysis')">Document Analysis</button>
           <button class="btn-ghost" onclick="runWs('collaboration')">Add Team Seat</button>
           <button class="btn-ghost danger" onclick="runWs('premium_model')">Test Excluded Premium</button>
         </div>
-        <pre id="ws-out" class="ws-output">Ready.</pre>
+        <pre id="ws-out" class="ws-out">Ready.</pre>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════════════════ -->
 <footer>
-  <div class="foot-left">KILN · Commercial Launch OS · Powered by Flagsmith</div>
-  <div class="foot-right">© 2025 — Read-only planner · All writes require approval hash</div>
+  <div class="foot-l">KILN · Commercial Launch OS · Powered by Flagsmith</div>
+  <div class="foot-r">© 2025 — Read-only planner · All writes require approval hash</div>
 </footer>
 
-<!-- ═══════════════════════════════════════════════════
-     SCRIPTS
-═══════════════════════════════════════════════════ -->
 <script>
-/* ─── Particle canvas ─── */
+/* ══════════════════════════════════════════
+   CURSOR GLOW
+══════════════════════════════════════════ */
+const cg = document.getElementById('cg');
+document.addEventListener('mousemove', e => { cg.style.left = e.clientX+'px'; cg.style.top = e.clientY+'px'; });
+
+/* ══════════════════════════════════════════
+   NAV SCROLL
+══════════════════════════════════════════ */
+const mainNav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => mainNav.classList.toggle('scrolled', scrollY > 40));
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+const ro = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); ro.unobserve(e.target); } }), { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ══════════════════════════════════════════
+   FORGE BACKGROUND CANVAS — perspective grid + beam
+══════════════════════════════════════════ */
 (function() {
-  const canvas = document.getElementById('particle-canvas');
+  const canvas = document.getElementById('forge-canvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let w, h, particles = [];
-  const N = 60;
+  let W, H, forging = false, forgeProgress = 0, beams = [];
 
   function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
   }
   resize();
-  window.addEventListener('resize', resize);
+  new ResizeObserver(resize).observe(canvas);
 
-  function rand(a, b) { return Math.random() * (b - a) + a; }
+  /* perspective grid lines */
+  function drawGrid(t) {
+    ctx.clearRect(0, 0, W, H);
 
-  for (let i = 0; i < N; i++) {
-    particles.push({
-      x: rand(0, window.innerWidth),
-      y: rand(0, window.innerHeight),
-      r: rand(0.4, 1.4),
-      vx: rand(-0.08, 0.08),
-      vy: rand(-0.08, 0.08),
-      alpha: rand(0.15, 0.55),
-      color: Math.random() < 0.5 ? '167,139,250' : '103,232,249'
-    });
-  }
+    const horizon = H * 0.52;
+    const vp = { x: W / 2, y: horizon };
+    const lines = 14;
+    const speed = t * 0.00006;
 
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    for (const p of particles) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
-      if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+    /* horizontal lines vanishing up */
+    for (let i = 0; i <= lines; i++) {
+      const frac = ((i / lines) + speed) % 1;
+      const y = horizon + frac * (H - horizon);
+      const alpha = forging ? 0.07 + frac * 0.14 : 0.03 + frac * 0.07;
+      const color = forging
+        ? `rgba(103,232,249,${alpha})`
+        : `rgba(167,139,250,${alpha})`;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
-      ctx.fill();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
     }
-    requestAnimationFrame(draw);
+
+    /* vertical lines converging to vanishing point */
+    const vLines = 16;
+    for (let i = 0; i <= vLines; i++) {
+      const baseX = (i / vLines) * W;
+      const alpha = forging ? 0.06 : 0.025;
+      const col = forging ? `rgba(103,232,249,${alpha})` : `rgba(167,139,250,${alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(baseX, H);
+      ctx.lineTo(vp.x, vp.y);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+    }
+
+    /* horizon glow */
+    const hg = ctx.createLinearGradient(0, horizon - 20, 0, horizon + 40);
+    hg.addColorStop(0, 'transparent');
+    hg.addColorStop(0.5, forging ? 'rgba(103,232,249,0.055)' : 'rgba(167,139,250,0.035)');
+    hg.addColorStop(1, 'transparent');
+    ctx.fillStyle = hg;
+    ctx.fillRect(0, horizon - 20, W, 60);
+
+    /* forge beams — shoot from bottom to vanishing point */
+    if (forging) {
+      forgeProgress = Math.min(1, forgeProgress + 0.012);
+      /* spawn beams */
+      if (Math.random() < 0.25 && beams.length < 6) {
+        beams.push({ x: Math.random() * W, life: 1.0, speed: 0.04 + Math.random() * 0.06 });
+      }
+      beams = beams.filter(b => b.life > 0);
+      for (const b of beams) {
+        const startY = H;
+        const endY = vp.y + (1 - b.life) * (H - vp.y);
+        const grd = ctx.createLinearGradient(b.x, startY, vp.x, endY);
+        grd.addColorStop(0, 'transparent');
+        grd.addColorStop(0.4, `rgba(103,232,249,${b.life * 0.5})`);
+        grd.addColorStop(1, `rgba(167,139,250,${b.life * 0.3})`);
+        ctx.beginPath();
+        ctx.moveTo(b.x, startY);
+        ctx.lineTo(vp.x, endY);
+        ctx.strokeStyle = grd;
+        ctx.lineWidth = 1 + b.life;
+        ctx.stroke();
+        b.life -= b.speed;
+      }
+    }
   }
-  draw();
+
+  let raf;
+  function loop(t) { drawGrid(t); raf = requestAnimationFrame(loop); }
+  loop(0);
+
+  window.setForging = (v) => { forging = v; if (!v) { forgeProgress = 0; beams = []; } };
 })();
 
-/* ─── Cursor glow ─── */
-const cursorGlow = document.getElementById('cursor-glow');
-document.addEventListener('mousemove', e => {
-  cursorGlow.style.left = e.clientX + 'px';
-  cursorGlow.style.top  = e.clientY + 'px';
-});
+/* ══════════════════════════════════════════
+   ORBIT CANVAS — idle rotating rings + module orbs
+══════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('orbit-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  let moduleOrbs = []; // set from outside
+  let orbitActive = false;
 
-/* ─── Nav scroll effect ─── */
-const nav = document.getElementById('main-nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 40);
-});
-
-/* ─── Scroll reveal ─── */
-const revealObserver = new IntersectionObserver(entries => {
-  for (const e of entries) {
-    if (e.isIntersecting) { e.target.classList.add('in-view'); revealObserver.unobserve(e.target); }
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
   }
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  resize();
+  new ResizeObserver(resize).observe(canvas);
 
-/* ─── App state ─── */
+  window.setOrbitModules = (mods) => { moduleOrbs = mods; orbitActive = mods.length > 0; };
+
+  function loop(t) {
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2;
+
+    if (!orbitActive) {
+      /* ambient idle — faint rotating rings */
+      for (let r = 0; r < 4; r++) {
+        const radius = 60 + r * 45;
+        const alpha = 0.025 - r * 0.004;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(167,139,250,${alpha})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+    } else {
+      /* active orbit — modules spinning */
+      const n = moduleOrbs.length;
+      const baseRadius = Math.min(W, H) * 0.26;
+
+      /* orbit rings */
+      for (let r = 0; r < 3; r++) {
+        const rad = baseRadius * (0.6 + r * 0.22);
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(103,232,249,${0.04 - r * 0.01})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      /* center core glow */
+      const cg2 = ctx.createRadialGradient(cx, cy, 0, cx, cy, 28);
+      cg2.addColorStop(0, 'rgba(167,139,250,0.22)');
+      cg2.addColorStop(1, 'transparent');
+      ctx.fillStyle = cg2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* module orbs */
+      moduleOrbs.forEach((mod, i) => {
+        const angle = (t * 0.0002 * (i % 2 === 0 ? 1 : -0.7)) + (i / n) * Math.PI * 2;
+        const radius = baseRadius * (0.6 + (i % 3) * 0.22);
+        const ox = cx + Math.cos(angle) * radius;
+        const oy = cy + Math.sin(angle) * radius;
+
+        /* connection line to center */
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(ox, oy);
+        ctx.strokeStyle = 'rgba(103,232,249,0.08)';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+
+        /* orb glow */
+        const og = ctx.createRadialGradient(ox, oy, 0, ox, oy, 18);
+        const col = mod.excl ? '251,113,133' : '52,211,153';
+        og.addColorStop(0, `rgba(${col},0.3)`);
+        og.addColorStop(1, 'transparent');
+        ctx.fillStyle = og;
+        ctx.beginPath(); ctx.arc(ox, oy, 18, 0, Math.PI * 2); ctx.fill();
+
+        /* orb dot */
+        ctx.beginPath();
+        ctx.arc(ox, oy, 4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${col},0.9)`;
+        ctx.fill();
+
+        /* label */
+        ctx.font = '8px JetBrains Mono';
+        ctx.fillStyle = 'rgba(240,240,240,0.55)';
+        ctx.textAlign = 'center';
+        ctx.fillText(mod.id.replace(/_/g, ' '), ox, oy + 20);
+      });
+    }
+
+    requestAnimationFrame(loop);
+  }
+  loop(0);
+})();
+
+/* ══════════════════════════════════════════
+   DEP GRAPH CANVAS — cinematic node graph
+══════════════════════════════════════════ */
+function drawDepCanvas(modules) {
+  const canvas = document.getElementById('dep-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 400;
+  const H = 160;
+  canvas.width = W; canvas.height = H;
+
+  const positions = {
+    auth:              [70,  80],
+    basic_chat:        [220, 32],
+    storage:           [220, 80],
+    collaboration:     [220, 128],
+    document_analysis: [370, 56],
+    analytics:         [370, 104]
+  };
+  const edges = [
+    ['auth','basic_chat'],['auth','storage'],['auth','collaboration'],
+    ['storage','document_analysis'],['auth','analytics']
+  ];
+
+  ctx.clearRect(0, 0, W, H);
+
+  /* edges */
+  for (const [a, b] of edges) {
+    if (!modules.includes(a) || !modules.includes(b)) continue;
+    const [x1,y1] = positions[a]; const [x2,y2] = positions[b];
+    const grd = ctx.createLinearGradient(x1, y1, x2, y2);
+    grd.addColorStop(0, 'rgba(103,232,249,0.3)');
+    grd.addColorStop(1, 'rgba(167,139,250,0.2)');
+    ctx.beginPath();
+    ctx.moveTo(x1 + 44, y1);
+    ctx.lineTo(x2 - 44, y2);
+    ctx.strokeStyle = grd;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    /* arrowhead */
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    const ax = x2 - 44, ay = y2;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(ax - 7 * Math.cos(angle - 0.4), ay - 7 * Math.sin(angle - 0.4));
+    ctx.lineTo(ax - 7 * Math.cos(angle + 0.4), ay - 7 * Math.sin(angle + 0.4));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(103,232,249,0.4)';
+    ctx.fill();
+  }
+
+  /* nodes */
+  for (const m of modules) {
+    const [x, y] = positions[m] || [430, 56];
+    const isExcl = window._capState && window._capState[m] === 'exc';
+    const col = isExcl ? '251,113,133' : '52,211,153';
+
+    /* glow behind node */
+    const ng = ctx.createRadialGradient(x, y, 0, x, y, 42);
+    ng.addColorStop(0, `rgba(${col},0.1)`);
+    ng.addColorStop(1, 'transparent');
+    ctx.fillStyle = ng;
+    ctx.beginPath(); ctx.arc(x, y, 42, 0, Math.PI * 2); ctx.fill();
+
+    /* node pill */
+    const rx = 46, ry = 13;
+    ctx.beginPath();
+    ctx.roundRect(x - rx, y - ry, rx * 2, ry * 2, ry);
+    ctx.fillStyle = 'rgba(6,8,16,0.9)';
+    ctx.fill();
+    ctx.strokeStyle = `rgba(${col},0.6)`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    /* label */
+    ctx.font = '9px JetBrains Mono';
+    ctx.fillStyle = '#e0e0e0';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(m, x, y);
+  }
+}
+
+/* ══════════════════════════════════════════
+   APP STATE
+══════════════════════════════════════════ */
 let mode = 'pref';
 let currentLaunch = null;
 const capState = {
-  basic_chat: 'req', document_analysis: 'req', storage: 'req',
-  collaboration: 'req', auth: 'req', premium_model: 'exc', analytics: 'none'
+  basic_chat:'req', document_analysis:'req', storage:'req',
+  collaboration:'req', auth:'req', premium_model:'exc', analytics:'none'
 };
+window._capState = capState;
 
-/* ─── Tab switching ─── */
 function switchTab(t) {
-  document.getElementById('tab-studio').classList.toggle('hidden', t !== 'studio');
-  document.getElementById('tab-market').classList.toggle('hidden', t !== 'market');
-  document.getElementById('nav-studio').classList.toggle('active', t === 'studio');
-  document.getElementById('nav-market').classList.toggle('active', t === 'market');
+  ['studio','market'].forEach(x => {
+    document.getElementById('tab-'+x).classList.toggle('hidden', x !== t);
+    document.getElementById('nav-'+x).classList.toggle('active', x === t);
+  });
   if (t === 'market') loadCatalog();
-  // re-trigger reveal on newly shown elements
-  setTimeout(() => {
-    document.querySelectorAll('#tab-' + t + ' .reveal:not(.in-view)').forEach(el => {
-      revealObserver.observe(el);
-    });
-  }, 50);
+  setTimeout(() => document.querySelectorAll('#tab-'+t+' .reveal:not(.in-view)').forEach(el => ro.observe(el)), 60);
 }
 
-/* ─── Mode switch ─── */
 function setMode(m) {
   mode = m;
   document.getElementById('m-pref').classList.toggle('active', m === 'pref');
   document.getElementById('m-ai').classList.toggle('active', m === 'ai');
-  document.getElementById('panel-pref').classList.toggle('hidden', m !== 'pref');
-  document.getElementById('panel-ai').classList.toggle('hidden', m !== 'ai');
+  document.getElementById('panel-pref').style.display = m === 'pref' ? '' : 'none';
+  document.getElementById('panel-ai').style.display = m === 'ai' ? '' : 'none';
 }
 
-/* ─── Init: load registry + tenants ─── */
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
 async function init() {
   const reg = await fetch('/api/registry').then(r => r.json()).catch(() => ({ capabilities: [] }));
   const grid = document.getElementById('cap-grid');
   grid.innerHTML = '';
   for (const c of reg.capabilities) {
     const el = document.createElement('div');
-    el.className = 'cap-pill';
+    el.className = 'cap-hex';
     el.dataset.id = c.id;
     el.dataset.state = capState[c.id] || 'none';
+    const stateLabel = { req: 'IN', exc: 'EX', none: '·' };
     el.innerHTML = `
-      <span class="cap-name">${c.id.replace(/_/g,' ')}</span>
-      <div class="cap-footer">
-        <span class="cap-cost">₹${c.cost_inr}/mo</span>
-        <span class="cap-state-dot"></span>
+      <span class="cap-hex-name">${c.id.replace(/_/g,' ')}</span>
+      <div class="cap-hex-foot">
+        <span class="cap-hex-cost">₹${c.cost_inr}/mo</span>
+        <span class="cap-hex-ind">${stateLabel[capState[c.id] || 'none']}</span>
       </div>`;
     el.onclick = () => {
-      const order = ['req', 'exc', 'none'];
+      const order = ['req','exc','none'];
       const next = order[(order.indexOf(capState[c.id] || 'none') + 1) % 3];
       capState[c.id] = next;
       el.dataset.state = next;
+      el.querySelector('.cap-hex-ind').textContent = stateLabel[next];
     };
     grid.appendChild(el);
   }
@@ -1058,45 +994,19 @@ async function init() {
   ).join('');
 }
 
-/* ─── Draw dependency graph ─── */
-function drawGraph(modules) {
-  const svg = document.getElementById('dep-svg');
-  const positions = {
-    auth: [65, 70], basic_chat: [210, 28], storage: [210, 70],
-    collaboration: [210, 112], document_analysis: [370, 70], analytics: [370, 112]
-  };
-  const edges = [
-    ['auth','basic_chat'],['auth','storage'],['auth','collaboration'],
-    ['storage','document_analysis'],['auth','analytics']
-  ];
-  let html = `<defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(103,232,249,0.4)"/>
-    </marker>
-  </defs>`;
-  for (const [a, b] of edges) {
-    if (modules.includes(a) && modules.includes(b)) {
-      const [x1,y1] = positions[a], [x2,y2] = positions[b];
-      html += `<line x1="${x1+54}" y1="${y1}" x2="${x2-54}" y2="${y2}" stroke="rgba(103,232,249,0.3)" stroke-width="1" marker-end="url(#arrow)"/>`;
-    }
-  }
-  for (const m of modules) {
-    const [x, y] = positions[m] || [430, 28];
-    const isExcl = capState[m] === 'exc';
-    const col = isExcl ? '#fb7185' : '#34d399';
-    html += `<rect x="${x-50}" y="${y-13}" width="100" height="26" rx="13" fill="rgba(10,10,20,0.8)" stroke="${col}" stroke-width="1"/>`;
-    html += `<text x="${x}" y="${y+4}" text-anchor="middle" fill="#f0f0f0" font-size="9.5" font-family="JetBrains Mono" letter-spacing="0.5">${m.replace(/_/g,'_')}</text>`;
-  }
-  svg.innerHTML = html;
-}
-
-/* ─── Forge plan ─── */
+/* ══════════════════════════════════════════
+   FORGE
+══════════════════════════════════════════ */
 async function forgePlan() {
   const btn = document.getElementById('btn-forge');
-  const alertBox = document.getElementById('plan-alert');
-  alertBox.className = 'hidden';
+  const alertEl = document.getElementById('plan-alert');
+  alertEl.className = '';
+  alertEl.textContent = '';
   btn.disabled = true;
-  btn.textContent = 'Compiling…';
+  btn.classList.add('running');
+  btn.textContent = '⚡ Compiling…';
+  if (window.setForging) window.setForging(true);
+
   try {
     const payload = mode === 'ai'
       ? { prompt: document.getElementById('ai-prompt').value }
@@ -1121,119 +1031,137 @@ async function forgePlan() {
         };
 
     const res = await fetch('/api/plan', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(r => r.json());
 
-    document.getElementById('plan-badge').textContent = res.status;
+    const badge = document.getElementById('plan-badge');
+    badge.textContent = res.status;
+    badge.className = 'plan-badge ' + (res.manifest ? 'live' : 'error');
 
     if (!res.manifest) {
-      document.getElementById('plan-empty').classList.add('hidden');
-      document.getElementById('plan-output').classList.add('hidden');
-      alertBox.className = 'alert';
-      alertBox.innerHTML = `<strong>${res.status}:</strong> ` +
-        res.issues.map(i => `[${i.code}] ${i.message}`).join('<br>');
+      document.getElementById('plan-idle-state').style.display = '';
+      document.getElementById('plan-output').style.display = 'none';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = `<strong>${res.status}:</strong> ` + res.issues.map(i => `[${i.code}] ${i.message}`).join('<br>');
+      if (window.setOrbitModules) window.setOrbitModules([]);
       return;
     }
 
     currentLaunch = res;
-    document.getElementById('plan-empty').classList.add('hidden');
-    document.getElementById('plan-output').classList.remove('hidden');
-    drawGraph(res.manifest.resolved_modules);
+    document.getElementById('plan-idle-state').style.display = 'none';
+    document.getElementById('plan-output').style.display = 'flex';
+    document.getElementById('plan-output').style.flexDirection = 'column';
+    document.getElementById('plan-output').style.gap = '12px';
+
     document.getElementById('out-price').textContent = `₹${(res.manifest.spec.price_minor/100).toLocaleString('en-IN')}`;
     document.getElementById('out-cost').textContent  = `₹${(res.manifest.cost_minor/100).toLocaleString('en-IN')}`;
     document.getElementById('out-margin').textContent = `${(res.manifest.margin_bps/100).toFixed(2)}%`;
-    document.getElementById('diff-list').innerHTML = res.operations
-      .map(o => `<li>${o.action.toUpperCase()} ${o.resource_type}: ${o.target}</li>`).join('');
+
+    // dep graph
+    setTimeout(() => drawDepCanvas(res.manifest.resolved_modules), 100);
+
+    // orbit animation
+    if (window.setOrbitModules) {
+      window.setOrbitModules(res.manifest.resolved_modules.map(id => ({ id, excl: capState[id]==='exc' })));
+    }
+
+    // ops list with stagger
+    const dl = document.getElementById('diff-list');
+    dl.innerHTML = '';
+    res.operations.forEach((o, i) => {
+      const li = document.createElement('div');
+      li.className = 'op-row';
+      li.style.animationDelay = `${i * 0.07}s`;
+      li.innerHTML = `<span class="op-action">${o.action.toUpperCase()}</span>${o.resource_type}: ${o.target}`;
+      dl.appendChild(li);
+    });
+
     document.getElementById('expected-phrase').textContent = res.approve_phrase;
     document.getElementById('approve-input').value = '';
+
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Forge & Verify Bundle';
+    btn.classList.remove('running');
+    btn.textContent = '⚡ Forge & Verify Bundle';
+    if (window.setForging) setTimeout(() => window.setForging(false), 2000);
   }
 }
 
-/* ─── Approve plan ─── */
+/* ══════════════════════════════════════════
+   APPROVE
+══════════════════════════════════════════ */
 async function approvePlan() {
   if (!currentLaunch) return;
   const btn = document.getElementById('btn-approve');
-  const alertBox = document.getElementById('plan-alert');
+  const alertEl = document.getElementById('plan-alert');
   btn.disabled = true;
   btn.textContent = 'Executing…';
   try {
     const r = await fetch(`/api/launches/${currentLaunch.launch_id}/approve`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ confirm_text: document.getElementById('approve-input').value })
     });
     const data = await r.json();
     if (!r.ok) {
-      alertBox.className = 'alert';
-      alertBox.textContent = data.detail || 'Approval failed';
+      alertEl.className = 'alert';
+      alertEl.textContent = data.detail || 'Approval failed';
       return;
     }
     document.getElementById('plan-badge').textContent = data.state;
-    alertBox.className = 'alert ok';
-    alertBox.innerHTML = `<strong>${data.state}!</strong> Flag <code>${data.avail_flag}</code> verified across ${data.matrix.total_tenants} tenants: <strong>${data.matrix.eligible_exposed}</strong> eligible exposed, 0 excluded (${data.matrix.elapsed_s}s).`;
+    document.getElementById('plan-badge').className = 'plan-badge live';
+    alertEl.className = 'alert ok';
+    alertEl.innerHTML = `<strong>${data.state}!</strong> Flag <code>${data.avail_flag}</code> verified across ${data.matrix.total_tenants} tenants: <strong>${data.matrix.eligible_exposed}</strong> eligible exposed (${data.matrix.elapsed_s}s).`;
   } finally {
     btn.disabled = false;
     btn.textContent = 'Authorize';
   }
 }
 
-/* ─── Load catalog ─── */
+/* ══════════════════════════════════════════
+   CATALOG & WORKSPACE
+══════════════════════════════════════════ */
 async function loadCatalog() {
   const tid = document.getElementById('tenant-select').value;
   if (!tid) return;
   const data = await fetch(`/api/catalog?tenant_id=${encodeURIComponent(tid)}`).then(r => r.json());
   const box = document.getElementById('offers-box');
   if (!data.offers || data.offers.length === 0) {
-    box.innerHTML = `<div style="padding:24px 0;text-align:center;color:var(--muted)">
-      <div style="font-size:24px;margin-bottom:8px;">⊘</div>
-      No eligible live offers for <code style="color:var(--violet)">${tid}</code> via Flagsmith SDK.
-    </div>`;
+    box.innerHTML = `<div style="padding:24px 0;text-align:center;color:var(--muted)"><div style="font-size:22px;margin-bottom:8px">⊘</div>No eligible live offers for <code style="color:var(--violet)">${tid}</code>.</div>`;
     return;
   }
   box.innerHTML = data.offers.map(o => {
-    const subbed = data.subscriptions && data.subscriptions[o.product_id];
+    const sub = data.subscriptions && data.subscriptions[o.product_id];
     return `<div class="offer-card">
       <div class="offer-top">
         <span class="offer-name">${o.product_name}</span>
         <span class="offer-price">₹${(o.price_minor/100).toLocaleString('en-IN')}/${o.interval}</span>
       </div>
       <div class="offer-mods">${o.modules.join(' · ')}</div>
-      ${subbed
-        ? `<div class="offer-active-badge">ACTIVE — ${subbed.subscription_id}</div>`
-        : `<button class="btn-ghost" onclick="subscribe('${tid}','${o.product_id}')">Subscribe (Sandbox)</button>`
-      }
+      ${sub ? `<div class="offer-active">ACTIVE — ${sub.subscription_id}</div>`
+             : `<button class="btn-ghost" onclick="subscribe('${tid}','${o.product_id}')">Subscribe (Sandbox)</button>`}
     </div>`;
   }).join('');
 }
 
-/* ─── Subscribe ─── */
 async function subscribe(tid, pid) {
   await fetch('/api/subscribe', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ tenant_id: tid, product_id: pid })
   });
   loadCatalog();
 }
 
-/* ─── Workspace op ─── */
 async function runWs(op) {
   const tid = document.getElementById('tenant-select').value;
   const r = await fetch('/api/workspace', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ tenant_id: tid, op, text: document.getElementById('ws-text').value })
   });
   const data = await r.json();
   document.getElementById('ws-out').textContent = JSON.stringify(data, null, 2);
 }
 
-/* ─── Boot ─── */
 init();
 </script>
 </body>
