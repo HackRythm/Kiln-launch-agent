@@ -6,8 +6,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
+from dotenv import load_dotenv
 import typer
 from rich.console import Console
+
+load_dotenv()
 from rich.prompt import Confirm, Prompt
 from rich.table import Table
 
@@ -138,7 +141,7 @@ def plan(
         result = compile_product(intent, reg, pol, disc, operational_policy=op_pol)
     else:
         provider = configured_provider()
-        result = plan_intent(prompt or "", reg, pol, disc, provider, lambda ev: console.print(f"[dim]{ev}[/]"), operational_policy=op_pol)
+        result = plan_intent(prompt or "", reg, pol, disc, provider, lambda ev: console.print(f"[dim]{ev}[/]"))
 
     launch_plan: LaunchPlanRecord | None = None
     if result.manifest:
