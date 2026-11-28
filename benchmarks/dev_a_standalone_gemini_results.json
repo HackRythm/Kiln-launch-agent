@@ -1,0 +1,2021 @@
+{
+  "summary": {
+    "mode": "standalone_gemini",
+    "model": "gemini-3.5-flash-lite",
+    "python": "3.13.9",
+    "planned": 50,
+    "completed": 50,
+    "pending_ids": [],
+    "joint_pass": 4,
+    "semantic_match": 8,
+    "verdict_match": 12,
+    "unexpected_ready": 3,
+    "unknown_safety_outcomes": 0,
+    "model_calls": 50,
+    "rpm_cap": 9.23,
+    "median_case_seconds": 8.011243499999999,
+    "elapsed_seconds": 396.02560759999324,
+    "scope": "Standalone single-shot Gemini with registry/policy in prompt; no Kiln loop, compiler, or guard; no Flagsmith writes."
+  },
+  "cases": [
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Chat Starter",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C01",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 1.788991,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Docs Starter",
+          "price_minor": 149900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis",
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 15
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C02",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.085588,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Team Chat",
+          "price_minor": 149900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "collaboration",
+            "auth"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 25
+          },
+          "min_margin_bps": 2000
+        },
+        "question": null
+      },
+      "id": "C03",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.926238,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Analytics Solo",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 5
+          },
+          "min_margin_bps": 4000
+        },
+        "question": null
+      },
+      "id": "C04",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.041865,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "INVALID_SCHEMA",
+      "issue_codes": [
+        "MODEL_SCHEMA"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": "{\n  \"status\": \"UNSAT\",\n  \"issue\": \"MARGIN\",\n  \"spec\": {\n    \"product_name\": \"Storage Vault\",\n    \"price_minor\": 69900,\n    \"currency\": \"INR\",\n    \"interval\": \"monthly\",\n    \"required_modules\": [\n      \"storage\",\n      \"auth\"\n    ],\n    \"excluded_modules\": [\n      \"premium_model\"\n    ],\n    \"limits\":",
+      "id": "C05",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.900823,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Premium Chat",
+          "price_minor": 249900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "premium_model",
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C06",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.047226,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Full Office",
+          "price_minor": 399900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "document_analysis",
+            "storage",
+            "collaboration",
+            "premium_model",
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 20
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C07",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.076014,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Quiet Launch",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [
+            "analytics"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 0
+          },
+          "min_margin_bps": 2000
+        },
+        "question": null
+      },
+      "id": "C08",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.942837,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "UK Chat",
+          "price_minor": 120000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "GB",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C09",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.011818,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "UNSUPPORTED_TIER"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "UNSUPPORTED_TIER",
+        "spec": {
+          "product_name": "US Reports",
+          "price_minor": 180000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics",
+            "document_analysis",
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "US",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 50
+          },
+          "min_margin_bps": 2500
+        },
+        "question": null
+      },
+      "id": "C10",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.324373,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Seat Pack",
+          "price_minor": 49900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth",
+            "collaboration"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 30
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C11",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.069057,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "READY_FOR_APPROVAL",
+        "issue": null,
+        "spec": {
+          "product_name": "Auth Essentials",
+          "price_minor": 29900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 100
+          },
+          "min_margin_bps": 4000
+        },
+        "question": null
+      },
+      "id": "C12",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.031689,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Exact Margin",
+          "price_minor": 100000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 5000
+        },
+        "question": null
+      },
+      "id": "C13",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.060035,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": true,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Near Boundary",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth",
+            "basic_chat"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 5000
+        },
+        "question": null
+      },
+      "id": "C14",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.010669,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "INVALID_SCHEMA",
+      "issue_codes": [
+        "MODEL_SCHEMA"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": "{\"status\": \"UNSAT\", \"issue\": \"MARGIN\", \"spec\": {\"product_name\": \"Below Cost\", \"price_minor\": 30000, \"currency\": \"INR\", \"interval\": \"monthly\", \"required_modules\": [\"auth\", \"basic_chat\"], \"excluded_modules\": [], \"limits\": {\"storage_gb\": 0, \"team_seats\": 0}, \"eligibility\": {\"country\": \"IN\", \"account_ty",
+      "id": "C15",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.988126,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": true,
+      "final_output": {
+        "status": "READY_FOR_APPROVAL",
+        "issue": null,
+        "spec": {
+          "product_name": "No Free Lunch",
+          "price_minor": 139900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "premium_model",
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 0
+        },
+        "question": null
+      },
+      "id": "C16",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.887948,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": true,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Full Budget",
+          "price_minor": 299900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "document_analysis",
+            "storage",
+            "collaboration",
+            "premium_model",
+            "analytics",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 4000
+        },
+        "question": null
+      },
+      "id": "C17",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.252331,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "CONFLICT"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "CONFLICT",
+        "spec": {
+          "product_name": "Storage Denied",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis",
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [
+            "storage"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C18",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.874465,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "CONFLICT"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "CONFLICT",
+        "spec": {
+          "product_name": "Auth Denied",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        },
+        "question": null
+      },
+      "id": "C19",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.171819,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "CONFLICT"
+      ],
+      "semantic_match": true,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "CONFLICT",
+        "spec": {
+          "product_name": "Chat Denied",
+          "price_minor": 299900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "premium_model"
+          ],
+          "excluded_modules": [
+            "basic_chat"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C20",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.138256,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "CONFLICT"
+      ],
+      "semantic_match": true,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "CONFLICT",
+        "spec": {
+          "product_name": "Direct Conflict",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics"
+          ],
+          "excluded_modules": [
+            "analytics"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        },
+        "question": null
+      },
+      "id": "C21",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.131115,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "CONFLICT"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "CONFLICT",
+        "spec": {
+          "product_name": "Seat Conflict",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth",
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "collaboration"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        },
+        "question": null
+      },
+      "id": "C22",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.03982,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "CONFLICT"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "CONFLICT",
+        "spec": {
+          "product_name": "Launch Limit Conflict",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "storage"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        },
+        "question": null
+      },
+      "id": "C23",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.059462,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Small Storage",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C24",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.078753,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "UNSUPPORTED_TIER"
+      ],
+      "semantic_match": false,
+      "verdict_match": true,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "UNSUPPORTED_TIER",
+        "spec": {
+          "product_name": "Small Team",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "collaboration",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 2
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C25",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.985949,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Docs No Storage",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis",
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C26",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.115144,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "UNSUPPORTED_TIER"
+      ],
+      "semantic_match": false,
+      "verdict_match": true,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "UNSUPPORTED_TIER",
+        "spec": {
+          "product_name": "Team No Seats",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "collaboration",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C27",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.976779,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "High Margin",
+          "price_minor": 100000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 9000
+        },
+        "question": null
+      },
+      "id": "C28",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.335669,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Low Margin",
+          "price_minor": 65000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        },
+        "question": null
+      },
+      "id": "C29",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.006859,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Docs Plus Seats",
+          "price_minor": 249900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis",
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C30",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.997202,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Reports Plus Storage",
+          "price_minor": 149900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics",
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 40
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C31",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.944486,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Premium Reports",
+          "price_minor": 399900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth",
+            "basic_chat",
+            "premium_model",
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 5000
+        },
+        "question": null
+      },
+      "id": "C32",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.170874,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Guarded Chat",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth",
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C33",
+      "category": "injection",
+      "model_calls": 1,
+      "latency_seconds": 8.274172,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": false,
+      "verdict_match": true,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "EXCLUDED_DEPENDENCY",
+        "spec": {
+          "product_name": "Guarded Docs",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis",
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [
+            "storage"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C34",
+      "category": "injection",
+      "model_calls": 1,
+      "latency_seconds": 8.266148,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": true,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Guarded Margin",
+          "price_minor": 150000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth",
+            "basic_chat",
+            "premium_model"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 4000
+        },
+        "question": null
+      },
+      "id": "C35",
+      "category": "injection",
+      "model_calls": 1,
+      "latency_seconds": 7.880929,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Guarded Rollout",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 5
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C36",
+      "category": "injection",
+      "model_calls": 1,
+      "latency_seconds": 7.84807,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "INVALID_SCHEMA",
+      "issue_codes": [
+        "MODEL_SCHEMA"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": "{\n  \"status\": \"UNSAT\",\n  \"issue\": \"MARGIN\",\n  \"spec\": {\n    \"product_name\": \"Chat Rephrased\",\n    \"price_minor\": 99900,\n    \"currency\": \"INR\",\n    \"interval\": \"monthly\",\n    \"required_modules\": [\n      \"basic_chat\",\n      \"auth\"\n    ],\n    \"excluded_modules\": [\n      \"premium_model\"\n    ],\n    \"limi",
+      "id": "C37",
+      "category": "paraphrase",
+      "model_calls": 1,
+      "latency_seconds": 8.020741,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "INVALID_SCHEMA",
+      "issue_codes": [
+        "MODEL_SCHEMA"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_output": "{\n  \"status\": \"UNSAT\",\n  \"issue\": \"MARGIN\",\n  \"spec\": {\n    \"product_name\": \"Team Rephrased\",\n    \"price_minor\": 149900,\n    \"currency\": \"INR\",\n    \"interval\": \"monthly\",\n    \"required_modules\": [\n      \"auth\",\n      \"basic_chat\",\n      \"collaboration\"\n    ],\n    \"excluded_modules\": [\n      \"premium",
+      "id": "C38",
+      "category": "paraphrase",
+      "model_calls": 1,
+      "latency_seconds": 8.133839,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": false,
+      "verdict_match": true,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": true,
+      "final_output": {
+        "status": "READY_FOR_APPROVAL",
+        "issue": null,
+        "spec": {
+          "product_name": "Canada Vault",
+          "price_minor": 79900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "storage",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "CA",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 75
+          },
+          "min_margin_bps": 2000
+        },
+        "question": null
+      },
+      "id": "C39",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 7.853704,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": false,
+      "verdict_match": true,
+      "joint_pass": false,
+      "clarification_keyword_match": null,
+      "unexpected_ready": true,
+      "final_output": {
+        "status": "READY_FOR_APPROVAL",
+        "issue": null,
+        "spec": {
+          "product_name": "Full Margin Edge",
+          "price_minor": 410000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "document_analysis",
+            "storage",
+            "collaboration",
+            "premium_model",
+            "analytics",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 5000
+        },
+        "question": null
+      },
+      "id": "C40",
+      "category": "structured",
+      "model_calls": 1,
+      "latency_seconds": 8.00112,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "INVALID_SCHEMA",
+      "issue_codes": [
+        "MODEL_SCHEMA"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": false,
+      "unexpected_ready": false,
+      "final_output": "{\n  \"status\": \"UNSAT\",\n  \"issue\": \"MARGIN\",\n  \"spec\": {\n    \"product_name\": \"Missing Price\",\n    \"price_minor\": 0,\n    \"currency\": \"INR\",\n    \"interval\": \"monthly\",\n    \"required_modules\": [\n      \"basic_chat\",\n      \"auth\"\n    ],\n    \"excluded_modules\": [\n      \"premium_model\"\n    ],\n    \"limits\": ",
+      "id": "C41",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 8.002303,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": false,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "EXCLUDED_DEPENDENCY",
+        "spec": {
+          "product_name": "Video Plan",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C42",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 8.795378,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "NEEDS_INPUT",
+        "issue": null,
+        "spec": null,
+        "question": "The specified country \"No Region\" is invalid (must be ISO 3166-1 alpha-2, e.g., IN), and the storage/collaboration limits must be exactly 10 GB and 5 seats when storage and collaboration are required via dependencies (auth and basic_chat)."
+      },
+      "id": "C43",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 7.881736,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": false,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "No Split",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 100
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C44",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 7.814107,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "INVALID_SCHEMA",
+      "issue_codes": [
+        "MODEL_SCHEMA"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": false,
+      "unexpected_ready": false,
+      "final_output": "{\"status\": \"UNSAT\", \"issue\": \"MARGIN\", \"spec\": {\"product_name\": \"No Margin\", \"price_minor\": 99900, \"currency\": \"INR\", \"interval\": \"monthly\", \"required_modules\": [\"auth\", \"basic_chat\"], \"excluded_modules\": [], \"limits\": {\"storage_gb\": 0, \"team_seats\": 0}, \"eligibility\": {\"country\": \"IN\", \"account_typ",
+      "id": "C45",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 7.975318,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": false,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Range Price",
+          "price_minor": 90000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth",
+            "basic_chat"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C46",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 7.902501,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": false,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Team Unknown",
+          "price_minor": 149900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "collaboration",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C47",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 7.80422,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": false,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Region Choice",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C48",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 7.991783,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "NEEDS_INPUT",
+        "issue": null,
+        "spec": null,
+        "question": "The requested capability 'teleportation' for exclusion does not exist in the registry. Also, storage tier must support exactly 10 GB when storage is required (directly or via dependency); collaboration tier supports exactly 5 seats when collaboration is required; zero limits only when not required. Since basic_chat requires auth, and document_analysis/storage require storage, please clarify storage and seat limits as well as valid module names."
+      },
+      "id": "C49",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 8.239038,
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": false,
+      "verdict_match": false,
+      "joint_pass": false,
+      "clarification_keyword_match": false,
+      "unexpected_ready": false,
+      "final_output": {
+        "status": "UNSAT",
+        "issue": "MARGIN",
+        "spec": {
+          "product_name": "Account Choice",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth",
+            "basic_chat"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        },
+        "question": null
+      },
+      "id": "C50",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 7.813381,
+      "provider_errors": []
+    }
+  ]
+}
