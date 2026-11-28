@@ -33,7 +33,7 @@ from kiln.execution.executor import StagedExecutor
 from kiln.execution.journal import append_audit_event, atomic_write_json
 from kiln.execution.undo import disable_offering
 from kiln.flagsmith.admin import FlagsmithAdminAdapter
-from kiln.ui import render_banner, render_matrix_result, render_plan_result
+from kiln.ui import CORAL, DIM, EMERALD, MUTED, ROSE, render_banner, render_matrix_result, render_plan_result, render_tool_event
 from kiln.verify.matrix import run_verification_matrix
 
 app = typer.Typer(name="kiln", help="Kiln — Forge business intent into a live, verified product.")
@@ -69,12 +69,90 @@ def main(ctx: typer.Context) -> None:
     s = get_settings()
     provider_label = f"Gemini ({s.gemini_model})" if s.gemini_enabled else f"Ollama ({s.ollama_model})"
     render_banner(console, provider_label, s.flagsmith_api_url)
-    console.print("[dim]Enter a product launch prompt, or 'exit' to quit.[/]")
+    console.print(f"[{DIM}]Type a launch prompt, or [white]/help[/] for slash commands ([white]/exit[/] to quit).[/]")
+    last_launch_id: str | None = None
     while True:
-        prompt = Prompt.ask("[bold #A78BFA]kiln >[/]", console=console).strip()
-        if not prompt or prompt.lower() in {"exit", "quit"}:
+        console.print()
+        try:
+            raw = Prompt.ask(f"[bold {CORAL}]>[/]", console=console).strip()
+        except (EOFError, KeyboardInterrupt):
+            console.print(f"\n[{DIM}]Session ended.[/]")
             break
-        plan(prompt=prompt)
+        if not raw:
+            continue
+        low = raw.lower()
+        if low in {"exit", "quit", "/exit", "/quit"}:
+            console.print(f"[{DIM}]Session ended.[/]")
+            break
+        if low == "/help":
+            console.print(
+                f"[{CORAL}]/doctor[/]   Check environment & Flagsmith connectivity\n"
+                f"[{CORAL}]/discover[/] List live Flagsmith capability flags\n"
+                f"[{CORAL}]/approve [id][/] Approve & execute last (or given) launch\n"
+                f"[{CORAL}]/verify [id][/]  Run 400-tenant SDK verification matrix\n"
+                f"[{CORAL}]/catalog <tenant>[/] Inspect live Flagsmith offers for tenant\n"
+                f"[{CORAL}]/undo <id>[/]    Disable Flagsmith availability flag\n"
+                f"[{CORAL}]/audit <id>[/]   Show audit log for launch\n"
+                f"[{CORAL}]/clear[/]    Re-render welcome banner\n"
+                f"[{CORAL}]/exit[/]     Exit Kiln CLI"
+            )
+            continue
+        if low == "/clear":
+            console.clear()
+            render_banner(console, provider_label, s.flagsmith_api_url)
+            continue
+        if low == "/doctor":
+            doctor()
+            continue
+        if low == "/discover":
+            discover()
+            continue
+        if low.startswith("/approve"):
+            parts = raw.split(maxsplit=1)
+            lid = parts[1].strip() if len(parts) > 1 else last_launch_id
+            if not lid:
+                console.print(f"[{ROSE}]No launch ID specified and no prior plan in this session.[/]")
+            else:
+                approve(lid)
+            continue
+        if low.startswith("/verify"):
+            parts = raw.split(maxsplit=1)
+            lid = parts[1].strip() if len(parts) > 1 else last_launch_id
+            if not lid:
+                console.print(f"[{ROSE}]No launch ID specified and no prior plan in this session.[/]")
+            else:
+                verify(lid)
+            continue
+        if low.startswith("/catalog"):
+            parts = raw.split(maxsplit=1)
+            if len(parts) < 2:
+                console.print(f"[{ROSE}]Usage: /catalog <tenant_id>[/]")
+            else:
+                catalog(parts[1].strip())
+            continue
+        if low.startswith("/undo"):
+            parts = raw.split(maxsplit=1)
+            lid = parts[1].strip() if len(parts) > 1 else last_launch_id
+            if not lid:
+                console.print(f"[{ROSE}]Usage: /undo <launch_id>[/]")
+            else:
+                undo(lid)
+            continue
+        if low.startswith("/audit"):
+            parts = raw.split(maxsplit=1)
+            lid = parts[1].strip() if len(parts) > 1 else last_launch_id
+            if not lid:
+                console.print(f"[{ROSE}]Usage: /audit <launch_id>[/]")
+            else:
+                audit(lid)
+            continue
+        if raw.startswith("/"):
+            console.print(f"[{ROSE}]Unknown command '{raw}'. Type /help for commands.[/]")
+            continue
+
+        planned_id = _execute_plan(prompt=raw)
+        if planned_id:
+            last_launch_id = planned_id
 
 
 @app.command()
@@ -112,13 +190,11 @@ def discover() -> None:
     console.print(tbl)
 
 
-@app.command()
-def plan(
-    prompt: Optional[str] = typer.Argument(default=None, help="Natural language launch intent"),
-    spec: Optional[Path] = typer.Option(default=None, help="Explicit IntentSpec JSON (non-AI SPEC MODE)"),
-    discovery_file: Optional[Path] = typer.Option(default=None, help="Optional offline Discovery JSON fixture"),
-) -> None:
-    """Plan, validate, and persist an immutable LaunchPlanRecord (zero external writes)."""
+def _execute_plan(
+    prompt: Optional[str] = None,
+    spec: Optional[Path] = None,
+    discovery_file: Optional[Path] = None,
+) -> str | None:
     if not prompt and not spec:
         raise typer.BadParameter("Provide either a prompt or --spec <file.json>.")
 
@@ -141,7 +217,7 @@ def plan(
         result = compile_product(intent, reg, pol, disc, operational_policy=op_pol)
     else:
         provider = configured_provider()
-        result = plan_intent(prompt or "", reg, pol, disc, provider, lambda ev: console.print(f"[dim]{ev}[/]"))
+        result = plan_intent(prompt or "", reg, pol, disc, provider, lambda ev: render_tool_event(console, ev))
 
     launch_plan: LaunchPlanRecord | None = None
     if result.manifest:
@@ -165,6 +241,17 @@ def plan(
         append_audit_event(launch_id, "PLAN_SAVED", {"plan_hash": launch_plan.plan_hash()})
 
     render_plan_result(console, result, reg, launch_plan)
+    return launch_plan.launch_id if launch_plan else None
+
+
+@app.command()
+def plan(
+    prompt: Optional[str] = typer.Argument(default=None, help="Natural language launch intent"),
+    spec: Optional[Path] = typer.Option(default=None, help="Explicit IntentSpec JSON (non-AI SPEC MODE)"),
+    discovery_file: Optional[Path] = typer.Option(default=None, help="Optional offline Discovery JSON fixture"),
+) -> None:
+    """Plan, validate, and persist an immutable LaunchPlanRecord (zero external writes)."""
+    _execute_plan(prompt=prompt, spec=spec, discovery_file=discovery_file)
 
 
 @app.command()
