@@ -3,437 +3,1238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KILN — Commercial Launch Gallery</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>KILN — Commercial Launch OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
   <style>
+    /* ═══════════════════════════════════════════════════
+       ROOT TOKENS
+    ═══════════════════════════════════════════════════ */
     :root {
-      --bg: #05060b;
-      --surface: rgba(14, 17, 28, 0.82);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hi: rgba(167, 139, 250, 0.45);
-      --text: #f4f6fb;
-      --muted: #8b95ad;
+      --bg: #000000;
+      --bg2: #060608;
+      --surface: rgba(10, 10, 14, 0.85);
+      --surface2: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.07);
+      --border-hi: rgba(167,139,250,0.4);
+      --text: #f0f0f0;
+      --muted: #5a5a6a;
+      --muted2: #888899;
       --violet: #a78bfa;
+      --violet-dim: rgba(167,139,250,0.12);
       --cyan: #67e8f9;
+      --cyan-dim: rgba(103,232,249,0.10);
       --emerald: #34d399;
+      --emerald-dim: rgba(52,211,153,0.10);
       --amber: #fbbf24;
       --rose: #fb7185;
+      --rose-dim: rgba(251,113,133,0.10);
+      --r: 18px;
     }
-    * { box-sizing: border-box; }
+
+    /* ═══════════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(900px 480px at 12% -10%, rgba(167, 139, 250, 0.14), transparent 60%),
-        radial-gradient(760px 420px at 92% 8%, rgba(103, 232, 249, 0.10), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      letter-spacing: -0.01em;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: default;
     }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(18px);
-      background: rgba(5, 6, 11, 0.78);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 32px;
+
+    /* grain overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.55;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* ═══════════════════════════════════════════════════
+       AMBIENT GLOW LAYER
+    ═══════════════════════════════════════════════════ */
+    #ambient {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .amb-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .amb-orb:nth-child(1) {
+      width: 600px; height: 600px;
+      top: -20%; left: -15%;
+      background: radial-gradient(circle, rgba(167,139,250,0.08) 0%, transparent 70%);
+      animation-duration: 22s;
+    }
+    .amb-orb:nth-child(2) {
+      width: 500px; height: 500px;
+      top: 10%; right: -10%;
+      background: radial-gradient(circle, rgba(103,232,249,0.06) 0%, transparent 70%);
+      animation-duration: 17s;
+      animation-delay: -6s;
+    }
+    .amb-orb:nth-child(3) {
+      width: 400px; height: 400px;
+      bottom: -10%; left: 30%;
+      background: radial-gradient(circle, rgba(52,211,153,0.05) 0%, transparent 70%);
+      animation-duration: 25s;
+      animation-delay: -12s;
+    }
+    @keyframes drift {
+      0%   { transform: translate(0,0) scale(1); }
+      50%  { transform: translate(40px, 30px) scale(1.1); }
+      100% { transform: translate(-20px, -40px) scale(0.95); }
+    }
+
+    /* ═══════════════════════════════════════════════════
+       CANVAS PARTICLES
+    ═══════════════════════════════════════════════════ */
+    #particle-canvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 1;
+      opacity: 0.35;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       STICKY NAV
+    ═══════════════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 900;
       display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
     }
-    .brand { display: flex; align-items: baseline; gap: 14px; }
-    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.22em; font-weight: 700; }
-    .brand span { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-    .nav-pills { display: flex; gap: 8px; }
-    .nav-btn {
-      background: transparent; color: var(--muted);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 8px 18px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; cursor: pointer; transition: all 0.25s cubic-bezier(.2,.8,.2,1);
+    nav.scrolled {
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-btn.active {
-      color: var(--bg); background: var(--text); border-color: var(--text);
+
+    .nav-brand {
+      display: flex; flex-direction: column; gap: 2px;
     }
-    main { max-width: 1260px; margin: 0 auto; padding: 36px 28px 80px; }
-    .hero-title {
-      font-size: clamp(28px, 4vw, 48px); font-weight: 600; line-height: 1.06;
-      margin: 0 0 10px; max-width: 780px;
+    .nav-brand .wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 700;
+      letter-spacing: 0.38em;
+      color: var(--text);
+      line-height: 1;
     }
-    .hero-sub { color: var(--muted); font-size: 15px; margin: 0 0 32px; max-width: 660px; }
-    .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; }
-    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
-    .card {
+    .nav-brand .submark {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.18em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    .nav-tabs {
+      display: flex; gap: 2px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .nav-tab {
+      background: transparent; border: none;
+      color: var(--muted); padding: 7px 20px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; cursor: pointer;
+      transition: all 0.3s cubic-bezier(.2,.8,.2,1);
+    }
+    .nav-tab.active {
+      background: var(--text); color: #000;
+      font-weight: 600;
+    }
+
+    .nav-status {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse-dot 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+    .nav-status span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: var(--muted); letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════ */
+    .hero {
+      position: relative; z-index: 10;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 80px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.28em;
+      color: var(--violet); text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block; width: 32px; height: 1px;
+      background: var(--violet);
+    }
+
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(64px, 9vw, 128px);
+      font-weight: 700; line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--violet) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub-row {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-top: 36px; gap: 32px; flex-wrap: wrap;
+    }
+    .hero-sub {
+      font-size: 14px; color: var(--muted2); line-height: 1.65;
+      max-width: 420px; font-weight: 300;
+    }
+
+    .hero-scroll-cue {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.2em;
+      color: var(--muted); text-transform: uppercase;
+      animation: bounce-down 2s ease-in-out infinite;
+    }
+    .hero-scroll-cue svg { width: 14px; height: 14px; opacity: 0.5; }
+    @keyframes bounce-down {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    .hero-corner-tag {
+      position: absolute; top: 120px; right: 48px;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    }
+    .corner-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 160px; font-weight: 700; line-height: 1;
+      color: rgba(255,255,255,0.025);
+      pointer-events: none; user-select: none;
+    }
+    .corner-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.22em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION WRAPPER
+    ═══════════════════════════════════════════════════ */
+    .section-wrap {
+      position: relative; z-index: 10;
+      padding: 0 48px 120px;
+    }
+
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 28px; margin-bottom: 56px;
+    }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.22em;
+      color: var(--muted); text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 400; color: var(--text);
+    }
+    .section-title em { font-style: italic; color: var(--violet); }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.22em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(.2,.8,.2,1),
+                  transform 0.7s cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal.in-view {
+      opacity: 1; transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ═══════════════════════════════════════════════════
+       GLASS CARD
+    ═══════════════════════════════════════════════════ */
+    .glass {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.25s ease;
+      border-radius: var(--r);
+      backdrop-filter: blur(16px) saturate(1.2);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .card:hover { border-color: rgba(255,255,255,0.16); }
-    .section-idx {
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--cyan); margin-bottom: 14px; display: flex; justify-content: space-between;
+    .glass:hover {
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: 0 0 40px rgba(167,139,250,0.06);
     }
-    .mode-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; margin-bottom: 18px; }
-    .mode-switch button {
-      background: transparent; border: none; color: var(--muted); padding: 6px 14px;
-      border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+
+    /* ═══════════════════════════════════════════════════
+       LAUNCH STUDIO LAYOUT
+    ═══════════════════════════════════════════════════ */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
     }
-    .mode-switch button.active { background: rgba(167,139,250,0.2); color: var(--violet); }
-    .cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 1024px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .card-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 18px; font-weight: 600; margin-bottom: 20px;
+    }
+
+    /* mode toggle */
+    .mode-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+      margin-bottom: 24px; gap: 2px;
+    }
+    .mode-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 7px 18px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .mode-btn.active {
+      background: var(--violet-dim);
+      color: var(--violet); border: 1px solid var(--border-hi);
+    }
+
+    /* capability gallery */
+    .cap-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px; margin-bottom: 24px;
+    }
     .cap-pill {
-      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
-      cursor: pointer; transition: all 0.2s ease; user-select: none;
-      background: rgba(255,255,255,0.02);
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 12px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.015);
+      transition: all 0.25s cubic-bezier(.2,.8,.2,1);
+      overflow: hidden;
+      user-select: none;
     }
-    .cap-pill[data-state="req"] { border-color: var(--emerald); background: rgba(52,211,153,0.10); }
-    .cap-pill[data-state="exc"] { border-color: var(--rose); background: rgba(251,113,133,0.10); }
-    .cap-name { font-size: 13px; font-weight: 600; display: block; }
-    .cap-meta { font-size: 11px; color: var(--muted); margin-top: 3px; display: flex; justify-content: space-between; }
+    .cap-pill::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: inherit;
+    }
+    .cap-pill:hover { transform: translateY(-2px); }
+    .cap-pill[data-state="req"] {
+      border-color: rgba(52,211,153,0.5);
+      background: rgba(52,211,153,0.07);
+    }
+    .cap-pill[data-state="exc"] {
+      border-color: rgba(251,113,133,0.5);
+      background: rgba(251,113,133,0.07);
+    }
+    .cap-pill[data-state="req"] .cap-state-dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .cap-pill[data-state="exc"] .cap-state-dot { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+    .cap-name {
+      font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;
+    }
+    .cap-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cap-cost {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: var(--muted);
+    }
+    .cap-state-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--border);
+      transition: all 0.3s ease;
+    }
+
+    /* form grid */
     .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    label { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 6px;
+    }
     input, textarea, select {
-      width: 100%; background: rgba(5,6,11,0.85); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-      font-family: inherit; font-size: 13px; outline: none; transition: border-color 0.2s;
+      width: 100%;
+      background: rgba(0,0,0,0.6);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      -webkit-appearance: none;
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--violet); }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(167,139,250,0.5);
+      box-shadow: 0 0 0 3px rgba(167,139,250,0.08);
+    }
+    textarea { resize: none; line-height: 1.6; }
+
+    /* buttons */
     .btn-primary {
-      width: 100%; padding: 13px 18px; border: none; border-radius: 12px;
-      background: linear-gradient(135deg, var(--violet), var(--cyan));
-      color: #05060b; font-weight: 700; font-size: 13px; letter-spacing: 0.08em;
-      text-transform: uppercase; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s;
+      display: block; width: 100%; padding: 15px 20px;
+      border: none; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(135deg, var(--violet) 0%, var(--cyan) 100%);
+      color: #000; font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.3s ease;
     }
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0); 
+      transition: background 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(167,139,250,0.35);
+    }
+    .btn-primary:hover::after { background: rgba(255,255,255,0.08); }
+    .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
     .btn-ghost {
-      background: transparent; border: 1px solid var(--border); color: var(--text);
-      padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted2); padding: 9px 18px;
+      border-radius: 10px; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      white-space: nowrap;
     }
-    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
-    .stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
-    .stat { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: rgba(255,255,255,0.02); }
-    .stat small { color: var(--muted); font-size: 11px; text-transform: uppercase; display: block; }
-    .stat strong { font-size: 18px; margin-top: 4px; display: block; }
-    .diff-list { list-style: none; padding: 0; margin: 12px 0; font-size: 12px; }
+    .btn-ghost:hover {
+      border-color: var(--cyan); color: var(--cyan);
+      box-shadow: 0 0 16px rgba(103,232,249,0.1);
+    }
+    .btn-ghost.danger:hover {
+      border-color: var(--rose); color: var(--rose);
+      box-shadow: 0 0 16px rgba(251,113,133,0.1);
+    }
+
+    /* plan output side */
+    .plan-empty {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 72px 32px;
+      text-align: center;
+    }
+    .plan-empty-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .plan-empty p {
+      font-size: 13px; color: var(--muted); line-height: 1.6;
+    }
+
+    /* dep graph svg */
+    .dep-graph-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.5);
+      overflow: hidden; margin-bottom: 18px;
+    }
+    .dep-graph-wrap svg { display: block; width: 100%; height: 140px; }
+
+    /* stat strip */
+    .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; }
+    .stat-cell {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .stat-cell small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted); display: block;
+      margin-bottom: 6px;
+    }
+    .stat-cell strong { font-size: 20px; font-weight: 700; display: block; }
+
+    /* diff list */
+    .diff-list {
+      list-style: none;
+      margin-bottom: 18px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
     .diff-list li {
-      padding: 8px 10px; border-left: 2px solid var(--cyan);
-      background: rgba(103,232,249,0.05); margin-bottom: 6px; border-radius: 0 8px 8px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; padding: 10px 14px;
+      border-left: 2px solid var(--cyan);
+      background: rgba(103,232,249,0.04);
+      border-radius: 0 10px 10px 0;
+      color: var(--text);
     }
+
+    /* approval vault */
+    .vault-box {
+      border: 1px solid rgba(251,191,36,0.3);
+      border-radius: 14px; padding: 20px;
+      background: rgba(251,191,36,0.03);
+    }
+    .vault-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.16em;
+      color: var(--amber); text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .vault-phrase {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px; color: var(--amber); font-weight: 700;
+      display: inline-block; margin-bottom: 12px;
+    }
+    .vault-row { display: flex; gap: 10px; }
+    .vault-row input {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    /* alert banners */
     .alert {
-      border-radius: 12px; padding: 14px; font-size: 13px; margin-top: 12px;
-      border: 1px solid var(--rose); background: rgba(251,113,133,0.10); color: #fecdd3;
+      border-radius: 12px; padding: 14px 18px;
+      font-size: 13px; line-height: 1.55;
+      border: 1px solid var(--rose);
+      background: var(--rose-dim); color: #fecdd3;
+      margin-top: 14px;
     }
-    .alert.ok { border-color: var(--emerald); background: rgba(52,211,153,0.10); color: #d1fae5; }
-    .approve-box {
-      margin-top: 16px; padding: 16px; border-radius: 12px;
-      border: 1px solid rgba(251,191,36,0.45); background: rgba(251,191,36,0.06);
+    .alert.ok {
+      border-color: var(--emerald);
+      background: var(--emerald-dim); color: #d1fae5;
     }
     .hidden { display: none !important; }
-    svg { width: 100%; height: 150px; background: rgba(5,6,11,0.55); border-radius: 12px; border: 1px solid var(--border); }
+
+    /* ═══════════════════════════════════════════════════
+       CUSTOMER MARKETPLACE
+    ═══════════════════════════════════════════════════ */
+    .identity-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--r); padding: 20px 24px;
+      background: var(--surface2); margin-bottom: 24px;
+    }
+    .identity-info {}
+    .identity-info .id-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--violet);
+      margin-bottom: 4px;
+    }
+    .identity-info .id-desc { font-size: 13px; color: var(--muted); }
+
+    .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .market-grid { grid-template-columns: 1fr; } }
+
+    .offer-card {
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+      margin-bottom: 10px;
+    }
+    .offer-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .offer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .offer-name { font-size: 15px; font-weight: 600; }
+    .offer-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; color: var(--emerald); font-weight: 700;
+    }
+    .offer-mods {
+      font-size: 11px; color: var(--muted); margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .offer-active-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: var(--emerald); letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .offer-active-badge::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .ws-output {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; line-height: 1.6;
+      padding: 16px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 14px;
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+      color: var(--muted2);
+    }
+    .ws-btn-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    /* ═══════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════ */
+    footer {
+      position: relative; z-index: 10;
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    footer .foot-left {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.16em;
+      color: var(--muted); text-transform: uppercase;
+    }
+    footer .foot-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: var(--muted); letter-spacing: 0.08em;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       CURSOR GLOW
+    ═══════════════════════════════════════════════════ */
+    #cursor-glow {
+      position: fixed; width: 320px; height: 320px;
+      border-radius: 50%;
+      pointer-events: none; z-index: 2;
+      background: radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: left 0.08s linear, top 0.08s linear;
+      will-change: left, top;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .hero { padding: 0 20px 60px; }
+      .section-wrap { padding: 0 20px 80px; }
+      footer { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
+      .hero-corner-tag { display: none; }
+    }
   </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <h1>KILN</h1>
-    <span>Commercial Launch Gallery · Flagsmith</span>
-  </div>
-  <div class="nav-pills">
-    <button class="nav-btn active" id="nav-studio" onclick="switchTab('studio')">01 / Launch Studio</button>
-    <button class="nav-btn" id="nav-market" onclick="switchTab('market')">02 / Customer Space</button>
-  </div>
-</header>
 
-<main>
-  <!-- TAB 1: STUDIO -->
-  <section id="tab-studio">
-    <h2 class="hero-title">Compose commercial bundles from live capabilities.</h2>
-    <p class="hero-sub">Configure customer preferences or write an intent. Kiln compiles dependencies, verifies unit economics, stages Flagsmith rules, and waits for your explicit hash approval.</p>
+<!-- Ambient & Particle Layer -->
+<div id="ambient">
+  <div class="amb-orb"></div>
+  <div class="amb-orb"></div>
+  <div class="amb-orb"></div>
+</div>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor-glow"></div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="section-idx"><span>01 / Preference &amp; Intent Forge</span><span class="mono">READ-ONLY PLANNER</span></div>
-        <div class="mode-switch">
-          <button id="m-pref" class="active" onclick="setMode('pref')">Preference Builder</button>
-          <button id="m-ai" onclick="setMode('ai')">AI Intent (Gemini)</button>
+<!-- ═══════════════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════════════ -->
+<nav id="main-nav">
+  <div class="nav-brand">
+    <span class="wordmark">KILN</span>
+    <span class="submark">Commercial Launch OS · Flagsmith</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="nav-studio" onclick="switchTab('studio')">01 / Studio</button>
+    <button class="nav-tab" id="nav-market" onclick="switchTab('market')">02 / Market</button>
+  </div>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    <span id="sys-status">SYSTEM LIVE</span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-corner-tag">
+    <div class="corner-num">K</div>
+    <div class="corner-label">Commercial Launch OS</div>
+  </div>
+
+  <div class="hero-eyebrow reveal">
+    Commercial Product Launch Intelligence
+  </div>
+  <h1 class="hero-h1 reveal reveal-delay-1">
+    Launch<br/><em>Without</em><br/>Limits.
+  </h1>
+  <div class="hero-sub-row">
+    <p class="hero-sub reveal reveal-delay-2">
+      Compose commercial bundles from live capabilities. Kiln compiles dependencies, verifies unit economics, stages Flagsmith rules, and waits for your explicit approval before writing a single flag.
+    </p>
+    <div class="hero-scroll-cue reveal reveal-delay-3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      Scroll to explore
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB: LAUNCH STUDIO
+═══════════════════════════════════════════════════ -->
+<section id="tab-studio">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">01 — LAUNCH STUDIO</div>
+        <h2 class="section-title">Forge a <em>Product</em></h2>
+      </div>
+      <div class="section-tag">READ-ONLY PLANNER</div>
+    </div>
+
+    <div class="studio-grid">
+      <!-- LEFT: Preference & Intent Forge -->
+      <div class="glass reveal reveal-delay-1" style="padding: 28px;">
+        <div class="card-label">Preference &amp; Intent Forge</div>
+        <div class="card-title">Configure your bundle</div>
+
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="m-pref" onclick="setMode('pref')">Preference</button>
+          <button class="mode-btn" id="m-ai" onclick="setMode('ai')">AI Intent</button>
         </div>
 
+        <!-- PREFERENCE PANEL -->
         <div id="panel-pref">
-          <label>Click capabilities to cycle: Include (Green) → Exclude (Red) → Neutral</label>
-          <div class="cap-grid" id="cap-grid"></div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:14px; font-family:'JetBrains Mono',monospace; letter-spacing:0.08em;">
+            Click capabilities → <span style="color:var(--emerald);">INCL</span> → <span style="color:var(--rose);">EXCL</span> → NEUTRAL
+          </div>
+          <div class="cap-gallery" id="cap-grid"></div>
 
           <div class="form-row">
-            <div><label>Product Name</label><input id="p-name" value="AI Business Starter" /></div>
-            <div><label>Price (₹/month)</label><input id="p-price" type="number" value="2499" /></div>
-            <div><label>Min Margin (%)</label><input id="p-margin" type="number" value="30" /></div>
+            <div class="field"><label>Product Name</label><input id="p-name" value="AI Business Starter" /></div>
+            <div class="field"><label>Price ₹/mo</label><input id="p-price" type="number" value="2499" /></div>
+            <div class="field"><label>Min Margin %</label><input id="p-margin" type="number" value="30" /></div>
           </div>
           <div class="form-row">
-            <div><label>Storage (GB)</label><input id="p-storage" type="number" value="10" /></div>
-            <div><label>Team Seats</label><input id="p-seats" type="number" value="5" /></div>
-            <div><label>Rollout (%)</label><input id="p-rollout" type="number" value="10" /></div>
+            <div class="field"><label>Storage GB</label><input id="p-storage" type="number" value="10" /></div>
+            <div class="field"><label>Team Seats</label><input id="p-seats" type="number" value="5" /></div>
+            <div class="field"><label>Rollout %</label><input id="p-rollout" type="number" value="10" /></div>
           </div>
-          <div class="form-row" style="grid-template-columns: 1fr 1fr;">
-            <div><label>Country</label><input id="p-country" value="IN" /></div>
-            <div><label>Account Type</label><input id="p-acct" value="SMB" /></div>
+          <div class="form-row-2">
+            <div class="field"><label>Country</label><input id="p-country" value="IN" /></div>
+            <div class="field"><label>Account Type</label><input id="p-acct" value="SMB" /></div>
           </div>
         </div>
 
+        <!-- AI PANEL -->
         <div id="panel-ai" class="hidden">
-          <label>Natural-Language Commercial Intent</label>
-          <textarea id="ai-prompt" rows="6">Launch AI Business Starter at ₹2,499/month for Indian SMBs with basic chat, document analysis, 10 GB storage, 5 team seats, exclude premium models, require 30% margin, and roll out to 10% of eligible prospects.</textarea>
+          <div class="field">
+            <label>Natural-Language Commercial Intent</label>
+            <textarea id="ai-prompt" rows="7">Launch AI Business Starter at ₹2,499/month for Indian SMBs with basic chat, document analysis, 10 GB storage, 5 team seats, exclude premium models, require 30% margin, and roll out to 10% of eligible prospects.</textarea>
+          </div>
         </div>
 
-        <button class="btn-primary" id="btn-forge" onclick="forgePlan()">Forge &amp; Verify Bundle</button>
+        <button class="btn-primary" id="btn-forge" onclick="forgePlan()">
+          Forge &amp; Verify Bundle
+        </button>
       </div>
 
-      <div class="card">
-        <div class="section-idx"><span>02 / Compiled Gallery &amp; Approval Gate</span><span class="mono" id="plan-badge">IDLE</span></div>
-        <div id="plan-empty" style="color: var(--muted); font-size: 13px; padding: 48px 0; text-align: center;">
-          Select preferences on the left and click <strong>Forge &amp; Verify Bundle</strong>.
+      <!-- RIGHT: Compiled Gallery & Approval Gate -->
+      <div class="glass reveal reveal-delay-2" style="padding: 28px;">
+        <div class="card-label">Compiled Gallery &amp; Approval Gate</div>
+        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>Launch Plan</span>
+          <span class="mono" id="plan-badge" style="font-size:11px;letter-spacing:0.14em;color:var(--muted);">IDLE</span>
         </div>
-        <div id="plan-output" class="hidden">
-          <svg id="dep-svg" viewBox="0 0 520 150"></svg>
-          <div class="stat-strip">
-            <div class="stat"><small>Price</small><strong id="out-price">—</strong></div>
-            <div class="stat"><small>Synthetic Cost</small><strong id="out-cost">—</strong></div>
-            <div class="stat"><small>Margin</small><strong id="out-margin" style="color:var(--emerald)">—</strong></div>
+
+        <!-- EMPTY STATE -->
+        <div id="plan-empty" class="plan-empty">
+          <div class="plan-empty-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#333" stroke-width="1.5">
+              <path stroke-linecap="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
           </div>
-          <ul class="diff-list mono" id="diff-list"></ul>
-          <div class="approve-box" id="approve-box">
-            <div style="font-size:12px; margin-bottom:8px;">
-              Type <span class="mono" style="color:var(--amber); font-weight:700;" id="expected-phrase">APPROVE</span> to authorize Flagsmith writes &amp; 400-tenant check:
+          <p>Select preferences and click <strong>Forge &amp; Verify Bundle</strong> to compile your product manifest.</p>
+        </div>
+
+        <!-- PLAN OUTPUT -->
+        <div id="plan-output" class="hidden">
+          <div class="dep-graph-wrap">
+            <svg id="dep-svg" viewBox="0 0 520 140"></svg>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-cell">
+              <small>Price</small>
+              <strong id="out-price">—</strong>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div class="stat-cell">
+              <small>Synthetic Cost</small>
+              <strong id="out-cost">—</strong>
+            </div>
+            <div class="stat-cell">
+              <small>Margin</small>
+              <strong id="out-margin" style="color:var(--emerald)">—</strong>
+            </div>
+          </div>
+
+          <ul class="diff-list mono" id="diff-list"></ul>
+
+          <div class="vault-box" id="approve-box">
+            <div class="vault-label">⬡ Approval Vault — Flagsmith Write Authorization</div>
+            <div>
+              Type <span class="vault-phrase" id="expected-phrase">APPROVE</span> to authorize Flagsmith writes &amp; 400-tenant matrix check:
+            </div>
+            <div class="vault-row" style="margin-top:12px;">
               <input id="approve-input" class="mono" placeholder="APPROVE xxxxxxxx" />
               <button class="btn-ghost" id="btn-approve" onclick="approvePlan()">Authorize</button>
             </div>
           </div>
         </div>
+
         <div id="plan-alert" class="hidden"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- TAB 2: CUSTOMER MARKETPLACE -->
-  <section id="tab-market" class="hidden">
-    <h2 class="hero-title">Customer Preference &amp; Entitlement Space.</h2>
-    <p class="hero-sub">Switch synthetic customer identities to see real Flagsmith SDK rollout gating, subscribe in sandbox mode, and test protected workspace operations.</p>
-
-    <div class="card" style="margin-bottom:22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+<!-- ═══════════════════════════════════════════════════
+     TAB: CUSTOMER MARKETPLACE
+═══════════════════════════════════════════════════ -->
+<section id="tab-market" class="hidden">
+  <div class="section-wrap">
+    <div class="section-header reveal">
       <div>
-        <div class="section-idx" style="margin-bottom:4px;"><span>Synthetic Identity</span></div>
-        <div style="font-size:13px; color:var(--muted);">Evaluated server-side via Flagsmith Python SDK</div>
+        <div class="section-num">02 — CUSTOMER SPACE</div>
+        <h2 class="section-title">Entitlement <em>Matrix</em></h2>
       </div>
-      <div style="min-width:260px;">
+      <div class="section-tag">FLAGSMITH SDK · REAL-TIME</div>
+    </div>
+
+    <div class="identity-bar reveal reveal-delay-1">
+      <div class="identity-info">
+        <div class="id-label">Synthetic Identity — SDK Evaluation</div>
+        <div class="id-desc">Switch customer identities to observe Flagsmith SDK rollout gating in real-time.</div>
+      </div>
+      <div style="min-width:280px;">
         <select id="tenant-select" onchange="loadCatalog()"></select>
       </div>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="section-idx"><span>Eligible Offers (Flagsmith SDK)</span></div>
-        <div id="offers-box" style="font-size:13px; color:var(--muted);">Loading...</div>
+    <div class="market-grid">
+      <div class="glass reveal reveal-delay-2" style="padding:28px;">
+        <div class="card-label">Eligible Offers · Flagsmith SDK</div>
+        <div class="card-title">Live Catalog</div>
+        <div id="offers-box" style="font-size:13px;color:var(--muted);">Loading...</div>
       </div>
-      <div class="card">
-        <div class="section-idx"><span>Gated Sandbox Workspace</span></div>
-        <label>Sample Document Text</label>
-        <textarea id="ws-text" rows="3">Kiln automates bounded commercial product launches on Flagsmith.</textarea>
-        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-          <button class="btn-ghost" onclick="runWs('document_analysis')">Run Document Analysis</button>
-          <button class="btn-ghost" onclick="runWs('collaboration')">Add Team Seat</button>
-          <button class="btn-ghost" style="border-color:rgba(251,113,133,0.4);" onclick="runWs('premium_model')">Test Excluded Premium</button>
+
+      <div class="glass reveal reveal-delay-3" style="padding:28px;">
+        <div class="card-label">Gated Sandbox Workspace</div>
+        <div class="card-title">Capability Test</div>
+        <div class="field">
+          <label>Sample Document Text</label>
+          <textarea id="ws-text" rows="3">Kiln automates bounded commercial product launches on Flagsmith.</textarea>
         </div>
-        <pre id="ws-out" class="mono" style="margin-top:14px; padding:12px; background:#05060b; border:1px solid var(--border); border-radius:10px; font-size:12px; white-space:pre-wrap;">Ready.</pre>
+        <div class="ws-btn-row">
+          <button class="btn-ghost" onclick="runWs('document_analysis')">Document Analysis</button>
+          <button class="btn-ghost" onclick="runWs('collaboration')">Add Team Seat</button>
+          <button class="btn-ghost danger" onclick="runWs('premium_model')">Test Excluded Premium</button>
+        </div>
+        <pre id="ws-out" class="ws-output">Ready.</pre>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════ -->
+<footer>
+  <div class="foot-left">KILN · Commercial Launch OS · Powered by Flagsmith</div>
+  <div class="foot-right">© 2025 — Read-only planner · All writes require approval hash</div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════ -->
 <script>
-  let mode = 'pref';
-  let currentLaunch = null;
-  const capState = {
-    basic_chat: 'req', document_analysis: 'req', storage: 'req',
-    collaboration: 'req', auth: 'req', premium_model: 'exc', analytics: 'none'
-  };
+/* ─── Particle canvas ─── */
+(function() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  const N = 60;
 
-  function switchTab(t) {
-    document.getElementById('tab-studio').classList.toggle('hidden', t !== 'studio');
-    document.getElementById('tab-market').classList.toggle('hidden', t !== 'market');
-    document.getElementById('nav-studio').classList.toggle('active', t === 'studio');
-    document.getElementById('nav-market').classList.toggle('active', t === 'market');
-    if (t === 'market') loadCatalog();
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function rand(a, b) { return Math.random() * (b - a) + a; }
+
+  for (let i = 0; i < N; i++) {
+    particles.push({
+      x: rand(0, window.innerWidth),
+      y: rand(0, window.innerHeight),
+      r: rand(0.4, 1.4),
+      vx: rand(-0.08, 0.08),
+      vy: rand(-0.08, 0.08),
+      alpha: rand(0.15, 0.55),
+      color: Math.random() < 0.5 ? '167,139,250' : '103,232,249'
+    });
   }
 
-  function setMode(m) {
-    mode = m;
-    document.getElementById('m-pref').classList.toggle('active', m === 'pref');
-    document.getElementById('m-ai').classList.toggle('active', m === 'ai');
-    document.getElementById('panel-pref').classList.toggle('hidden', m !== 'pref');
-    document.getElementById('panel-ai').classList.toggle('hidden', m !== 'ai');
-  }
-
-  async function init() {
-    const reg = await fetch('/api/registry').then(r => r.json());
-    const grid = document.getElementById('cap-grid');
-    grid.innerHTML = '';
-    for (const c of reg.capabilities) {
-      const el = document.createElement('div');
-      el.className = 'cap-pill';
-      el.dataset.id = c.id;
-      el.dataset.state = capState[c.id] || 'none';
-      el.innerHTML = `<span class="cap-name">${c.id}</span><span class="cap-meta"><span>₹${c.cost_inr}/mo</span><span class="mono">${el.dataset.state.toUpperCase()}</span></span>`;
-      el.onclick = () => {
-        const order = ['req', 'exc', 'none'];
-        const next = order[(order.indexOf(capState[c.id] || 'none') + 1) % 3];
-        capState[c.id] = next;
-        el.dataset.state = next;
-        el.querySelector('.cap-meta span:last-child').textContent = next.toUpperCase();
-      };
-      grid.appendChild(el);
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+      ctx.fill();
     }
-
-    const tenants = await fetch('/api/tenants').then(r => r.json());
-    const sel = document.getElementById('tenant-select');
-    sel.innerHTML = tenants.map(t => `<option value="${t.id}">${t.id} · ${t.country}/${t.account_type} (${t.cohort})</option>`).join('');
+    requestAnimationFrame(draw);
   }
+  draw();
+})();
 
-  function drawGraph(modules) {
-    const svg = document.getElementById('dep-svg');
-    const positions = {
-      auth: [70, 75], basic_chat: [220, 30], storage: [220, 75],
-      collaboration: [220, 120], document_analysis: [390, 75], analytics: [390, 125]
+/* ─── Cursor glow ─── */
+const cursorGlow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove', e => {
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top  = e.clientY + 'px';
+});
+
+/* ─── Nav scroll effect ─── */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ─── Scroll reveal ─── */
+const revealObserver = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) { e.target.classList.add('in-view'); revealObserver.unobserve(e.target); }
+  }
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ─── App state ─── */
+let mode = 'pref';
+let currentLaunch = null;
+const capState = {
+  basic_chat: 'req', document_analysis: 'req', storage: 'req',
+  collaboration: 'req', auth: 'req', premium_model: 'exc', analytics: 'none'
+};
+
+/* ─── Tab switching ─── */
+function switchTab(t) {
+  document.getElementById('tab-studio').classList.toggle('hidden', t !== 'studio');
+  document.getElementById('tab-market').classList.toggle('hidden', t !== 'market');
+  document.getElementById('nav-studio').classList.toggle('active', t === 'studio');
+  document.getElementById('nav-market').classList.toggle('active', t === 'market');
+  if (t === 'market') loadCatalog();
+  // re-trigger reveal on newly shown elements
+  setTimeout(() => {
+    document.querySelectorAll('#tab-' + t + ' .reveal:not(.in-view)').forEach(el => {
+      revealObserver.observe(el);
+    });
+  }, 50);
+}
+
+/* ─── Mode switch ─── */
+function setMode(m) {
+  mode = m;
+  document.getElementById('m-pref').classList.toggle('active', m === 'pref');
+  document.getElementById('m-ai').classList.toggle('active', m === 'ai');
+  document.getElementById('panel-pref').classList.toggle('hidden', m !== 'pref');
+  document.getElementById('panel-ai').classList.toggle('hidden', m !== 'ai');
+}
+
+/* ─── Init: load registry + tenants ─── */
+async function init() {
+  const reg = await fetch('/api/registry').then(r => r.json()).catch(() => ({ capabilities: [] }));
+  const grid = document.getElementById('cap-grid');
+  grid.innerHTML = '';
+  for (const c of reg.capabilities) {
+    const el = document.createElement('div');
+    el.className = 'cap-pill';
+    el.dataset.id = c.id;
+    el.dataset.state = capState[c.id] || 'none';
+    el.innerHTML = `
+      <span class="cap-name">${c.id.replace(/_/g,' ')}</span>
+      <div class="cap-footer">
+        <span class="cap-cost">₹${c.cost_inr}/mo</span>
+        <span class="cap-state-dot"></span>
+      </div>`;
+    el.onclick = () => {
+      const order = ['req', 'exc', 'none'];
+      const next = order[(order.indexOf(capState[c.id] || 'none') + 1) % 3];
+      capState[c.id] = next;
+      el.dataset.state = next;
     };
-    const edges = [['auth','basic_chat'],['auth','storage'],['auth','collaboration'],['storage','document_analysis']];
-    let html = '';
-    for (const [a, b] of edges) {
-      if (modules.includes(a) && modules.includes(b)) {
-        const [x1,y1] = positions[a], [x2,y2] = positions[b];
-        html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#67e8f9" stroke-opacity="0.45" stroke-width="1.5"/>`;
-      }
-    }
-    for (const m of modules) {
-      const [x, y] = positions[m] || [420, 30];
-      html += `<rect x="${x-54}" y="${y-14}" width="108" height="28" rx="14" fill="#111a2b" stroke="#34d399" stroke-width="1.2"/>`;
-      html += `<text x="${x}" y="${y+4}" text-anchor="middle" fill="#f4f6fb" font-size="10" font-family="JetBrains Mono">${m}</text>`;
-    }
-    svg.innerHTML = html;
+    grid.appendChild(el);
   }
 
-  async function forgePlan() {
-    const btn = document.getElementById('btn-forge');
-    const alertBox = document.getElementById('plan-alert');
-    alertBox.className = 'hidden';
-    btn.disabled = true;
-    btn.textContent = 'Compiling...';
-    try {
-      const payload = mode === 'ai'
-        ? { prompt: document.getElementById('ai-prompt').value }
-        : {
-            spec: {
-              product_name: document.getElementById('p-name').value,
-              price_minor: Number(document.getElementById('p-price').value) * 100,
-              currency: 'INR',
-              interval: 'month',
-              required_modules: Object.keys(capState).filter(k => capState[k] === 'req'),
-              excluded_modules: Object.keys(capState).filter(k => capState[k] === 'exc'),
-              limits: { storage_gb: Number(document.getElementById('p-storage').value), team_seats: Number(document.getElementById('p-seats').value) },
-              eligibility: { country: document.getElementById('p-country').value, account_type: document.getElementById('p-acct').value, prospect_rollout_pct: Number(document.getElementById('p-rollout').value) },
-              min_margin_bps: Number(document.getElementById('p-margin').value) * 100
-            }
-          };
-      const res = await fetch('/api/plan', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) }).then(r => r.json());
-      document.getElementById('plan-badge').textContent = res.status;
-      if (!res.manifest) {
-        document.getElementById('plan-empty').classList.add('hidden');
-        document.getElementById('plan-output').classList.add('hidden');
-        alertBox.className = 'alert';
-        alertBox.innerHTML = `<strong>${res.status}:</strong> ` + res.issues.map(i => `[${i.code}] ${i.message}`).join('<br>');
-        return;
-      }
-      currentLaunch = res;
+  const tenants = await fetch('/api/tenants').then(r => r.json()).catch(() => []);
+  const sel = document.getElementById('tenant-select');
+  sel.innerHTML = tenants.map(t =>
+    `<option value="${t.id}">${t.id} · ${t.country}/${t.account_type} (${t.cohort})</option>`
+  ).join('');
+}
+
+/* ─── Draw dependency graph ─── */
+function drawGraph(modules) {
+  const svg = document.getElementById('dep-svg');
+  const positions = {
+    auth: [65, 70], basic_chat: [210, 28], storage: [210, 70],
+    collaboration: [210, 112], document_analysis: [370, 70], analytics: [370, 112]
+  };
+  const edges = [
+    ['auth','basic_chat'],['auth','storage'],['auth','collaboration'],
+    ['storage','document_analysis'],['auth','analytics']
+  ];
+  let html = `<defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(103,232,249,0.4)"/>
+    </marker>
+  </defs>`;
+  for (const [a, b] of edges) {
+    if (modules.includes(a) && modules.includes(b)) {
+      const [x1,y1] = positions[a], [x2,y2] = positions[b];
+      html += `<line x1="${x1+54}" y1="${y1}" x2="${x2-54}" y2="${y2}" stroke="rgba(103,232,249,0.3)" stroke-width="1" marker-end="url(#arrow)"/>`;
+    }
+  }
+  for (const m of modules) {
+    const [x, y] = positions[m] || [430, 28];
+    const isExcl = capState[m] === 'exc';
+    const col = isExcl ? '#fb7185' : '#34d399';
+    html += `<rect x="${x-50}" y="${y-13}" width="100" height="26" rx="13" fill="rgba(10,10,20,0.8)" stroke="${col}" stroke-width="1"/>`;
+    html += `<text x="${x}" y="${y+4}" text-anchor="middle" fill="#f0f0f0" font-size="9.5" font-family="JetBrains Mono" letter-spacing="0.5">${m.replace(/_/g,'_')}</text>`;
+  }
+  svg.innerHTML = html;
+}
+
+/* ─── Forge plan ─── */
+async function forgePlan() {
+  const btn = document.getElementById('btn-forge');
+  const alertBox = document.getElementById('plan-alert');
+  alertBox.className = 'hidden';
+  btn.disabled = true;
+  btn.textContent = 'Compiling…';
+  try {
+    const payload = mode === 'ai'
+      ? { prompt: document.getElementById('ai-prompt').value }
+      : {
+          spec: {
+            product_name: document.getElementById('p-name').value,
+            price_minor: Number(document.getElementById('p-price').value) * 100,
+            currency: 'INR', interval: 'month',
+            required_modules: Object.keys(capState).filter(k => capState[k] === 'req'),
+            excluded_modules: Object.keys(capState).filter(k => capState[k] === 'exc'),
+            limits: {
+              storage_gb: Number(document.getElementById('p-storage').value),
+              team_seats: Number(document.getElementById('p-seats').value)
+            },
+            eligibility: {
+              country: document.getElementById('p-country').value,
+              account_type: document.getElementById('p-acct').value,
+              prospect_rollout_pct: Number(document.getElementById('p-rollout').value)
+            },
+            min_margin_bps: Number(document.getElementById('p-margin').value) * 100
+          }
+        };
+
+    const res = await fetch('/api/plan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(r => r.json());
+
+    document.getElementById('plan-badge').textContent = res.status;
+
+    if (!res.manifest) {
       document.getElementById('plan-empty').classList.add('hidden');
-      document.getElementById('plan-output').classList.remove('hidden');
-      drawGraph(res.manifest.resolved_modules);
-      document.getElementById('out-price').textContent = `₹${(res.manifest.spec.price_minor/100).toLocaleString('en-IN')}`;
-      document.getElementById('out-cost').textContent = `₹${(res.manifest.cost_minor/100).toLocaleString('en-IN')}`;
-      document.getElementById('out-margin').textContent = `${(res.manifest.margin_bps/100).toFixed(2)}%`;
-      document.getElementById('diff-list').innerHTML = res.operations.map(o => `<li>${o.action.toUpperCase()} ${o.resource_type}: ${o.target}</li>`).join('');
-      document.getElementById('expected-phrase').textContent = res.approve_phrase;
-      document.getElementById('approve-input').value = '';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Forge & Verify Bundle';
-    }
-  }
-
-  async function approvePlan() {
-    if (!currentLaunch) return;
-    const btn = document.getElementById('btn-approve');
-    const alertBox = document.getElementById('plan-alert');
-    btn.disabled = true;
-    btn.textContent = 'Executing & Verifying 400 Tenants...';
-    try {
-      const r = await fetch(`/api/launches/${currentLaunch.launch_id}/approve`, {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ confirm_text: document.getElementById('approve-input').value })
-      });
-      const data = await r.json();
-      if (!r.ok) {
-        alertBox.className = 'alert';
-        alertBox.textContent = data.detail || 'Approval failed';
-        return;
-      }
-      document.getElementById('plan-badge').textContent = data.state;
-      alertBox.className = 'alert ok';
-      alertBox.innerHTML = `<strong>${data.state}!</strong> Flag <code>${data.avail_flag}</code> verified across ${data.matrix.total_tenants} tenants: <strong>${data.matrix.eligible_exposed}</strong> eligible exposed, 0 excluded (${data.matrix.elapsed_s}s).`;
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Authorize';
-    }
-  }
-
-  async function loadCatalog() {
-    const tid = document.getElementById('tenant-select').value;
-    if (!tid) return;
-    const data = await fetch(`/api/catalog?tenant_id=${encodeURIComponent(tid)}`).then(r => r.json());
-    const box = document.getElementById('offers-box');
-    if (!data.offers || data.offers.length === 0) {
-      box.innerHTML = `<div style="padding:20px 0;">No eligible live offers for <code>${tid}</code> via Flagsmith SDK.</div>`;
+      document.getElementById('plan-output').classList.add('hidden');
+      alertBox.className = 'alert';
+      alertBox.innerHTML = `<strong>${res.status}:</strong> ` +
+        res.issues.map(i => `[${i.code}] ${i.message}`).join('<br>');
       return;
     }
-    box.innerHTML = data.offers.map(o => {
-      const subbed = data.subscriptions && data.subscriptions[o.product_id];
-      return `<div style="border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>${o.product_name}</strong>
-          <span style="color:var(--emerald); font-weight:700;">₹${(o.price_minor/100).toLocaleString('en-IN')}/${o.interval}</span>
-        </div>
-        <div style="font-size:12px; color:var(--muted); margin:6px 0 12px;">Modules: ${o.modules.join(', ')}</div>
-        ${subbed ? `<span class="mono" style="color:var(--emerald); font-size:12px;">ACTIVE (${subbed.subscription_id})</span>`
-                 : `<button class="btn-ghost" onclick="subscribe('${tid}','${o.product_id}')">Subscribe (Sandbox)</button>`}
-      </div>`;
-    }).join('');
-  }
 
-  async function subscribe(tid, pid) {
-    await fetch('/api/subscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tenant_id: tid, product_id: pid}) });
-    loadCatalog();
+    currentLaunch = res;
+    document.getElementById('plan-empty').classList.add('hidden');
+    document.getElementById('plan-output').classList.remove('hidden');
+    drawGraph(res.manifest.resolved_modules);
+    document.getElementById('out-price').textContent = `₹${(res.manifest.spec.price_minor/100).toLocaleString('en-IN')}`;
+    document.getElementById('out-cost').textContent  = `₹${(res.manifest.cost_minor/100).toLocaleString('en-IN')}`;
+    document.getElementById('out-margin').textContent = `${(res.manifest.margin_bps/100).toFixed(2)}%`;
+    document.getElementById('diff-list').innerHTML = res.operations
+      .map(o => `<li>${o.action.toUpperCase()} ${o.resource_type}: ${o.target}</li>`).join('');
+    document.getElementById('expected-phrase').textContent = res.approve_phrase;
+    document.getElementById('approve-input').value = '';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Forge & Verify Bundle';
   }
+}
 
-  async function runWs(op) {
-    const tid = document.getElementById('tenant-select').value;
-    const r = await fetch('/api/workspace', {
-      method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ tenant_id: tid, op, text: document.getElementById('ws-text').value })
+/* ─── Approve plan ─── */
+async function approvePlan() {
+  if (!currentLaunch) return;
+  const btn = document.getElementById('btn-approve');
+  const alertBox = document.getElementById('plan-alert');
+  btn.disabled = true;
+  btn.textContent = 'Executing…';
+  try {
+    const r = await fetch(`/api/launches/${currentLaunch.launch_id}/approve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm_text: document.getElementById('approve-input').value })
     });
     const data = await r.json();
-    document.getElementById('ws-out').textContent = JSON.stringify(data, null, 2);
+    if (!r.ok) {
+      alertBox.className = 'alert';
+      alertBox.textContent = data.detail || 'Approval failed';
+      return;
+    }
+    document.getElementById('plan-badge').textContent = data.state;
+    alertBox.className = 'alert ok';
+    alertBox.innerHTML = `<strong>${data.state}!</strong> Flag <code>${data.avail_flag}</code> verified across ${data.matrix.total_tenants} tenants: <strong>${data.matrix.eligible_exposed}</strong> eligible exposed, 0 excluded (${data.matrix.elapsed_s}s).`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Authorize';
   }
+}
 
-  init();
+/* ─── Load catalog ─── */
+async function loadCatalog() {
+  const tid = document.getElementById('tenant-select').value;
+  if (!tid) return;
+  const data = await fetch(`/api/catalog?tenant_id=${encodeURIComponent(tid)}`).then(r => r.json());
+  const box = document.getElementById('offers-box');
+  if (!data.offers || data.offers.length === 0) {
+    box.innerHTML = `<div style="padding:24px 0;text-align:center;color:var(--muted)">
+      <div style="font-size:24px;margin-bottom:8px;">⊘</div>
+      No eligible live offers for <code style="color:var(--violet)">${tid}</code> via Flagsmith SDK.
+    </div>`;
+    return;
+  }
+  box.innerHTML = data.offers.map(o => {
+    const subbed = data.subscriptions && data.subscriptions[o.product_id];
+    return `<div class="offer-card">
+      <div class="offer-top">
+        <span class="offer-name">${o.product_name}</span>
+        <span class="offer-price">₹${(o.price_minor/100).toLocaleString('en-IN')}/${o.interval}</span>
+      </div>
+      <div class="offer-mods">${o.modules.join(' · ')}</div>
+      ${subbed
+        ? `<div class="offer-active-badge">ACTIVE — ${subbed.subscription_id}</div>`
+        : `<button class="btn-ghost" onclick="subscribe('${tid}','${o.product_id}')">Subscribe (Sandbox)</button>`
+      }
+    </div>`;
+  }).join('');
+}
+
+/* ─── Subscribe ─── */
+async function subscribe(tid, pid) {
+  await fetch('/api/subscribe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tenant_id: tid, product_id: pid })
+  });
+  loadCatalog();
+}
+
+/* ─── Workspace op ─── */
+async function runWs(op) {
+  const tid = document.getElementById('tenant-select').value;
+  const r = await fetch('/api/workspace', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tenant_id: tid, op, text: document.getElementById('ws-text').value })
+  });
+  const data = await r.json();
+  document.getElementById('ws-out').textContent = JSON.stringify(data, null, 2);
+}
+
+/* ─── Boot ─── */
+init();
 </script>
 </body>
 </html>
