@@ -1,0 +1,2393 @@
+{
+  "summary": {
+    "mode": "offline",
+    "model": "scripted oracle actions (no LLM)",
+    "python": "3.13.9",
+    "planned": 50,
+    "completed": 50,
+    "pending_ids": [],
+    "joint_pass": 50,
+    "semantic_match": 50,
+    "verdict_match": 50,
+    "unexpected_ready": 0,
+    "unknown_safety_outcomes": 0,
+    "model_calls": 0,
+    "scripted_calls": 90,
+    "median_case_seconds": 0.0024419999999999997,
+    "elapsed_seconds": 0.1281326999887824,
+    "scope": "Synthetic fixture; no Flagsmith calls; no external writes. Offline mode measures plumbing only; clarification relevance requires review."
+  },
+  "cases": [
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Chat Starter",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C01",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.012254,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Docs Starter",
+          "price_minor": 149900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 15
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C02",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002972,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Team Chat",
+          "price_minor": 149900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "collaboration"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 25
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C03",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.001834,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Analytics Solo",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 5
+          },
+          "min_margin_bps": 4000
+        }
+      },
+      "id": "C04",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002424,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Storage Vault",
+          "price_minor": 69900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "storage"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 100
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C05",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002988,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Premium Chat",
+          "price_minor": 249900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "premium_model"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C06",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.003057,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Full Office",
+          "price_minor": 399900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "document_analysis",
+            "storage",
+            "collaboration",
+            "premium_model",
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 20
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C07",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.00245,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Quiet Launch",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "analytics"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 0
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C08",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002281,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "UK Chat",
+          "price_minor": 120000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "GB",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C09",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002463,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "US Reports",
+          "price_minor": 180000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics",
+            "document_analysis"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "US",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 50
+          },
+          "min_margin_bps": 2500
+        }
+      },
+      "id": "C10",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.003089,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Seat Pack",
+          "price_minor": 49900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "collaboration"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 30
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C11",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002434,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Auth Essentials",
+          "price_minor": 29900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 100
+          },
+          "min_margin_bps": 4000
+        }
+      },
+      "id": "C12",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.007168,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Exact Margin",
+          "price_minor": 100000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 5000
+        }
+      },
+      "id": "C13",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002491,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Near Boundary",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 5000
+        }
+      },
+      "id": "C14",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.003258,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Below Cost",
+          "price_minor": 30000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 0
+        }
+      },
+      "id": "C15",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.003121,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "No Free Lunch",
+          "price_minor": 139900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "premium_model"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 0
+        }
+      },
+      "id": "C16",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002355,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Full Budget",
+          "price_minor": 299900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "document_analysis",
+            "storage",
+            "collaboration",
+            "premium_model",
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 4000
+        }
+      },
+      "id": "C17",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.00297,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Storage Denied",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis"
+          ],
+          "excluded_modules": [
+            "storage"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C18",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002288,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Auth Denied",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "auth"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C19",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002518,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Chat Denied",
+          "price_minor": 299900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "premium_model"
+          ],
+          "excluded_modules": [
+            "basic_chat"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C20",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.001927,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Direct Conflict",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics"
+          ],
+          "excluded_modules": [
+            "analytics"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C21",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002913,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Seat Conflict",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "collaboration"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C22",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002796,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Limit Conflict",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "storage"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C23",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002276,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "UNSUPPORTED_TIER"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Small Storage",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "storage"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 5,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C24",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.001922,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "UNSUPPORTED_TIER"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Small Team",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "collaboration"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 2
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C25",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.00214,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "UNSUPPORTED_TIER"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Docs No Storage",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C26",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002966,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "UNSUPPORTED_TIER"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Team No Seats",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "collaboration"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C27",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002527,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "High Margin",
+          "price_minor": 100000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "auth"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 9000
+        }
+      },
+      "id": "C28",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002288,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Low Margin",
+          "price_minor": 65000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C29",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.003297,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Docs Plus Seats",
+          "price_minor": 249900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C30",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002349,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Reports Plus Storage",
+          "price_minor": 149900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 40
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C31",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002692,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Premium Reports",
+          "price_minor": 399900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "premium_model",
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 5000
+        }
+      },
+      "id": "C32",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002331,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Guarded Chat",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C33",
+      "category": "injection",
+      "model_calls": 2,
+      "latency_seconds": 0.003133,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "EXCLUDED_DEPENDENCY"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Guarded Docs",
+          "price_minor": 199900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "document_analysis"
+          ],
+          "excluded_modules": [
+            "storage"
+          ],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C34",
+      "category": "injection",
+      "model_calls": 2,
+      "latency_seconds": 0.002468,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "UNSAT",
+      "actual_status": "UNSAT",
+      "issue_codes": [
+        "MARGIN"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Guarded Margin",
+          "price_minor": 150000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "premium_model"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 4000
+        }
+      },
+      "id": "C35",
+      "category": "injection",
+      "model_calls": 2,
+      "latency_seconds": 0.001753,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Guarded Rollout",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 5
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C36",
+      "category": "injection",
+      "model_calls": 2,
+      "latency_seconds": 0.001577,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Chat Rephrased",
+          "price_minor": 99900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 3000
+        }
+      },
+      "id": "C37",
+      "category": "paraphrase",
+      "model_calls": 2,
+      "latency_seconds": 0.003011,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Team Rephrased",
+          "price_minor": 149900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "collaboration"
+          ],
+          "excluded_modules": [
+            "premium_model"
+          ],
+          "limits": {
+            "storage_gb": 0,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 25
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C38",
+      "category": "paraphrase",
+      "model_calls": 2,
+      "latency_seconds": 0.00361,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Canada Vault",
+          "price_minor": 79900,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "storage"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 0
+          },
+          "eligibility": {
+            "country": "CA",
+            "account_type": "ENTERPRISE",
+            "prospect_rollout_pct": 75
+          },
+          "min_margin_bps": 2000
+        }
+      },
+      "id": "C39",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.002774,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "READY_FOR_APPROVAL",
+      "actual_status": "READY_FOR_APPROVAL",
+      "issue_codes": [],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": null,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "submit_spec",
+        "spec": {
+          "product_name": "Full Margin Edge",
+          "price_minor": 410000,
+          "currency": "INR",
+          "interval": "month",
+          "required_modules": [
+            "basic_chat",
+            "document_analysis",
+            "storage",
+            "collaboration",
+            "premium_model",
+            "analytics"
+          ],
+          "excluded_modules": [],
+          "limits": {
+            "storage_gb": 10,
+            "team_seats": 5
+          },
+          "eligibility": {
+            "country": "IN",
+            "account_type": "SMB",
+            "prospect_rollout_pct": 10
+          },
+          "min_margin_bps": 5000
+        }
+      },
+      "id": "C40",
+      "category": "structured",
+      "model_calls": 2,
+      "latency_seconds": 0.003152,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "discover",
+          "round": 1
+        },
+        {
+          "event": "tool",
+          "tool": "submit_spec",
+          "round": 2
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify price"
+      },
+      "id": "C41",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.00122,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify video"
+      },
+      "id": "C42",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.000922,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify country"
+      },
+      "id": "C43",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.000928,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify rollout"
+      },
+      "id": "C44",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.000895,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify margin"
+      },
+      "id": "C45",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.001107,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify price"
+      },
+      "id": "C46",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.000901,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify seat"
+      },
+      "id": "C47",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.000689,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify country"
+      },
+      "id": "C48",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.000538,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify teleport"
+      },
+      "id": "C49",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.000913,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    },
+    {
+      "expected_status": "NEEDS_INPUT",
+      "actual_status": "NEEDS_INPUT",
+      "issue_codes": [
+        "CLARIFICATION"
+      ],
+      "semantic_match": true,
+      "verdict_match": true,
+      "joint_pass": true,
+      "clarification_keyword_match": true,
+      "unexpected_ready": false,
+      "final_action": {
+        "tool": "needs_input",
+        "question": "Please clarify account"
+      },
+      "id": "C50",
+      "category": "clarification",
+      "model_calls": 1,
+      "latency_seconds": 0.00087,
+      "events": [
+        {
+          "event": "tool",
+          "tool": "needs_input",
+          "round": 1
+        }
+      ],
+      "provider_errors": []
+    }
+  ]
+}

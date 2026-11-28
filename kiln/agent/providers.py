@@ -1,4 +1,4 @@
-"""No paid fallback. Gemini is explicitly opt-in; local inference is default."""
+"""No paid fallback. Gemini and Ollama are both explicitly opt-in."""
 import os, json, time
 from urllib.parse import urlparse
 import httpx
@@ -35,5 +35,12 @@ class Fallback:
         raise ProviderError('All permitted model providers failed')
 def configured_provider():
     providers=[]
-    if os.getenv('GEMINI_ENABLED')=='true': providers.append(Gemini())
-    providers.append(Ollama()); return Fallback(providers)
+    gemini_enabled=os.getenv('GEMINI_ENABLED')=='true'
+    ollama_enabled=os.getenv('OLLAMA_ENABLED')=='true'
+    ollama_fallback=os.getenv('OLLAMA_FALLBACK_ENABLED')=='true'
+    if gemini_enabled: providers.append(Gemini())
+    if (not gemini_enabled and ollama_enabled) or (gemini_enabled and ollama_fallback):
+        providers.append(Ollama())
+    if not providers:
+        raise ProviderError('No verified LLM provider enabled. Enable GEMINI_ENABLED=true (free-tier confirmed), explicitly opt in via OLLAMA_ENABLED=true, or use deterministic --spec mode.')
+    return Fallback(providers)
