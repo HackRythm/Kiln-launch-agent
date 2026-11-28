@@ -33,7 +33,7 @@ from kiln.execution.executor import StagedExecutor
 from kiln.execution.journal import append_audit_event, atomic_write_json
 from kiln.execution.undo import disable_offering
 from kiln.flagsmith.admin import FlagsmithAdminAdapter
-from kiln.ui import CORAL, DIM, EMERALD, MUTED, ROSE, render_banner, render_matrix_result, render_plan_result, render_tool_event
+from kiln.ui import ACCENT, CORAL, DIM, EMERALD, MUTED, ROSE, TEAL, render_banner, render_help_panel, render_matrix_result, render_plan_result, render_tool_event
 from kiln.verify.matrix import run_verification_matrix
 
 app = typer.Typer(name="kiln", help="Kiln — Forge business intent into a live, verified product.")
@@ -69,12 +69,12 @@ def main(ctx: typer.Context) -> None:
     s = get_settings()
     provider_label = f"Gemini ({s.gemini_model})" if s.gemini_enabled else f"Ollama ({s.ollama_model})"
     render_banner(console, provider_label, s.flagsmith_api_url)
-    console.print(f"[{DIM}]Type a launch prompt, or [white]/help[/] for slash commands ([white]/exit[/] to quit).[/]")
+    console.print(f"[{DIM}]Type a launch prompt, or [bold {TEAL}]/help[/] for slash commands ([bold {TEAL}]/exit[/] to quit).[/]")
     last_launch_id: str | None = None
     while True:
         console.print()
         try:
-            raw = Prompt.ask(f"[bold {CORAL}]>[/]", console=console).strip()
+            raw = Prompt.ask(f"[bold {ACCENT}]kiln[/] [bold {TEAL}]❯[/]", console=console).strip()
         except (EOFError, KeyboardInterrupt):
             console.print(f"\n[{DIM}]Session ended.[/]")
             break
@@ -85,17 +85,7 @@ def main(ctx: typer.Context) -> None:
             console.print(f"[{DIM}]Session ended.[/]")
             break
         if low == "/help":
-            console.print(
-                f"[{CORAL}]/doctor[/]   Check environment & Flagsmith connectivity\n"
-                f"[{CORAL}]/discover[/] List live Flagsmith capability flags\n"
-                f"[{CORAL}]/approve [id][/] Approve & execute last (or given) launch\n"
-                f"[{CORAL}]/verify [id][/]  Run 400-tenant SDK verification matrix\n"
-                f"[{CORAL}]/catalog <tenant>[/] Inspect live Flagsmith offers for tenant\n"
-                f"[{CORAL}]/undo <id>[/]    Disable Flagsmith availability flag\n"
-                f"[{CORAL}]/audit <id>[/]   Show audit log for launch\n"
-                f"[{CORAL}]/clear[/]    Re-render welcome banner\n"
-                f"[{CORAL}]/exit[/]     Exit Kiln CLI"
-            )
+            render_help_panel(console)
             continue
         if low == "/clear":
             console.clear()
