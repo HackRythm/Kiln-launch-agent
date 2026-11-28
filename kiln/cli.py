@@ -247,15 +247,3 @@ def audit(launch_id: str) -> None:
         return
     for line in path.read_text(encoding="utf-8").splitlines():
         console.print(line)
-
-
-@app.command()
-def web(
-    host: str = typer.Option("127.0.0.1", "--host"),
-    port: int = typer.Option(8080, "--port"),
-) -> None:
-    """Launch the NextArt-inspired gallery web UI on top of Kiln."""
-    import uvicorn
-
-    console.print(f"[bold #A78BFA]Kiln Web Gallery[/] running at [bold #67E8F9]http://{host}:{port}[/]")
-    uvicorn.run("kiln.web:app", host=host, port=port, reload=False)
