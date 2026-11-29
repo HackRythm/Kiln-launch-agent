@@ -19,7 +19,7 @@ class Settings(BaseSettings):
 
     # LLM Providers
     gemini_enabled: bool = False
-    gemini_model: str = "gemini-2.5-flash-lite"
+    gemini_model: str = "gemini-3.5-flash-lite"
     gemini_api_key: str = ""
     ollama_host: str = "http://localhost:11434"
     ollama_model: str = "qwen3:4b"

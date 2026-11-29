@@ -1,0 +1,61 @@
+{
+  "mode": "SPEC_NO_AI",
+  "discovery_source": "examples/discovery_fixture.json",
+  "events": [],
+  "provider_events": [],
+  "result": {
+    "status": "READY_FOR_APPROVAL",
+    "manifest": {
+      "schema_version": 1,
+      "product_id": "ai-business-starter",
+      "spec": {
+        "product_name": "AI Business Starter",
+        "price_minor": 249900,
+        "currency": "INR",
+        "interval": "month",
+        "required_modules": [
+          "basic_chat",
+          "document_analysis",
+          "storage",
+          "collaboration"
+        ],
+        "excluded_modules": [
+          "premium_model"
+        ],
+        "limits": {
+          "storage_gb": 10,
+          "team_seats": 5
+        },
+        "eligibility": {
+          "country": "IN",
+          "account_type": "SMB",
+          "prospect_rollout_pct": 10
+        },
+        "min_margin_bps": 3000
+      },
+      "resolved_modules": [
+        "auth",
+        "basic_chat",
+        "collaboration",
+        "storage",
+        "document_analysis"
+      ],
+      "cost_minor": 100000,
+      "contribution_minor": 149900,
+      "margin_bps": 5998,
+      "policy_version": "demo-v1",
+      "cost_model_version": "synthetic-v1",
+      "source_flag_ids": {
+        "auth": "5",
+        "basic_chat": "1",
+        "collaboration": "4",
+        "storage": "3",
+        "document_analysis": "2"
+      },
+      "environment_id": "offline-fixture",
+      "registry_hash": "16da250470c3febe420baa8aae639ee0d5a469eaffd84ec2a584e942e63f13ad",
+      "policy_hash": "6e382d0b5b935f018cb87748cd87db5d5371ba19b9b2969628eaf08494b1dfc2"
+    },
+    "issues": []
+  }
+}

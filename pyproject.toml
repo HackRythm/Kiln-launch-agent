@@ -28,3 +28,7 @@ kiln = "kiln.cli:app"
 
 [tool.setuptools.packages.find]
 include = ["kiln*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

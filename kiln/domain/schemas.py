@@ -6,6 +6,25 @@ from enum import Enum
 from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
+from kiln.domain.intelligence_schemas import (
+    Bps,
+    Capability,
+    Discovery,
+    Eligibility,
+    Id,
+    IntentSpec,
+    Issue,
+    LegacyCapabilityRecord,
+    Limits,
+    Manifest,
+    Money,
+    OperationalPolicy,
+    Policy,
+    Registry,
+    Result,
+    Strict,
+)
+
 
 class LaunchState(str, Enum):
     RECEIVED = "RECEIVED"
@@ -31,7 +50,9 @@ class EligibilitySpec(BaseModel):
     prospect_rollout_pct: int = Field(default=10, ge=0, le=100)
 
 
-class IntentSpec(BaseModel):
+class ExecutionIntentSpec(BaseModel):
+    """Legacy execution-side intent draft preserved for reference without colliding with strict IntentSpec."""
+
     model_config = ConfigDict(extra="forbid")
     product_name: str = Field(min_length=2, max_length=120)
     price_minor: int = Field(gt=0, le=100_000_000)
@@ -93,3 +114,29 @@ class LaunchPlanRecord(BaseModel):
     def plan_hash(self) -> str:
         raw = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+__all__ = [
+    "Bps",
+    "Capability",
+    "DiffOperation",
+    "Discovery",
+    "Eligibility",
+    "EligibilitySpec",
+    "ExecutionIntentSpec",
+    "Id",
+    "IntentSpec",
+    "Issue",
+    "LaunchPlanRecord",
+    "LaunchState",
+    "LegacyCapabilityRecord",
+    "Limits",
+    "Manifest",
+    "Money",
+    "OperationalPolicy",
+    "Policy",
+    "ProductManifest",
+    "Registry",
+    "Result",
+    "Strict",
+]

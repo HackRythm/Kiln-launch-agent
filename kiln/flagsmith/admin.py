@@ -91,12 +91,32 @@ class FlagsmithAdminAdapter:
             r.raise_for_status()
             return r.json()
 
+    @staticmethod
+    def _v2_value(val: str | None) -> dict[str, Any]:
+        return {"type": "unicode", "string_value": val}
+
     def set_flag_state(self, environment_id: str, feature_id: int, enabled: bool, value: str | None = None) -> dict[str, Any]:
         with self._client() as c:
             states = self._unwrap(c.get(f"/environments/{environment_id}/featurestates/").raise_for_status().json())
             match = next((s for s in states if s.get("feature") == feature_id and s.get("feature_segment") is None), None)
             if not match:
                 raise RuntimeError(f"Base feature state not found for feature={feature_id} in env={environment_id}")
+
+            if match.get("environment_feature_version"):
+                num_env = match["environment"]
+                val = value if value is not None else match.get("feature_state_value")
+                fs_payload: dict[str, Any] = {
+                    "feature": feature_id,
+                    "enabled": enabled,
+                    "feature_state_value": self._v2_value(str(val) if val is not None else None),
+                }
+                r = c.post(
+                    f"/environments/{num_env}/features/{feature_id}/versions/",
+                    json={"publish_immediately": True, "feature_states_to_update": [fs_payload]},
+                )
+                r.raise_for_status()
+                return r.json()
+
             body: dict[str, Any] = {"enabled": enabled}
             if value is not None:
                 body["feature_state_value"] = value
@@ -118,7 +138,7 @@ class FlagsmithAdminAdapter:
                         {"type": "ANY", "conditions": [{"property": "country", "operator": "EQUAL", "value": country}]},
                         {"type": "ANY", "conditions": [{"property": "account_type", "operator": "EQUAL", "value": account_type}]},
                         {"type": "ANY", "conditions": [{"property": "prospect", "operator": "EQUAL", "value": "true"}]},
-                        {"type": "ANY", "conditions": [{"property": "", "operator": "PERCENTAGE_SPLIT", "value": str(rollout_pct)}]},
+                        {"type": "ANY", "conditions": [{"property": None, "operator": "PERCENTAGE_SPLIT", "value": str(rollout_pct)}]},
                     ],
                 }
             ],
@@ -131,10 +151,39 @@ class FlagsmithAdminAdapter:
     def set_segment_override(self, environment_id: str, feature_id: int, segment_id: int, enabled: bool, priority: int = 0) -> dict[str, Any]:
         with self._client() as c:
             states = self._unwrap(c.get(f"/environments/{environment_id}/featurestates/").raise_for_status().json())
+            base = next((s for s in states if s.get("feature") == feature_id and s.get("feature_segment") is None), None)
             existing = next(
                 (s for s in states if s.get("feature") == feature_id and isinstance(s.get("feature_segment"), dict) and s["feature_segment"].get("segment") == segment_id),
                 None,
             )
+
+            if base and base.get("environment_feature_version"):
+                num_env = base["environment"]
+                ver_uuid = base["environment_feature_version"]
+                ver_states = self._unwrap(
+                    c.get(f"/environments/{num_env}/features/{feature_id}/versions/{ver_uuid}/featurestates/").raise_for_status().json()
+                )
+                ver_existing = next(
+                    (s for s in ver_states if isinstance(s.get("feature_segment"), dict) and s["feature_segment"].get("segment") == segment_id),
+                    None,
+                )
+                key = "feature_states_to_update" if ver_existing else "feature_states_to_create"
+                fs_payload: dict[str, Any] = {
+                    "feature": feature_id,
+                    "enabled": enabled,
+                    "feature_state_value": self._v2_value(None),
+                    "feature_segment": {"segment": segment_id, "priority": priority},
+                }
+                if ver_existing:
+                    fs_payload["id"] = ver_existing["id"]
+                    fs_payload["feature_segment"]["priority"] = ver_existing["feature_segment"].get("priority", priority)
+                r = c.post(
+                    f"/environments/{num_env}/features/{feature_id}/versions/",
+                    json={"publish_immediately": True, key: [fs_payload]},
+                )
+                r.raise_for_status()
+                return r.json()
+
             if existing:
                 r = c.patch(f"/environments/{environment_id}/featurestates/{existing['id']}/", json={"enabled": enabled})
                 r.raise_for_status()

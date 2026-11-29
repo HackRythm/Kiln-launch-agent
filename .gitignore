@@ -1,11 +1,43 @@
+# Virtual environments
 .venv/
+venv/
+env/
+
+# Python cache & packaging artifacts
 __pycache__/
 *.py[cod]
-.env
+*$py.class
 .pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Credentials & local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local downloaded LLM models
+*.gguf
+*.bin
+*.safetensors
+models/
+.ollama/
+
+# Runtime state, databases & unsanitized evidence
 state/
+*.db
+*.sqlite
+*.sqlite3
 evidence/*.jsonl
 evidence/*.json
 !evidence/.gitkeep
-*.db
+!evidence/compiler_benchmark.json
+!evidence/hero_spec_result.json
+!evidence/pytest.txt
+!evidence/python_version.txt
+
+# OS metadata
 .DS_Store
