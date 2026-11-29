@@ -92,6 +92,8 @@ def render_help_panel(console: Console) -> None:
     tbl.add_row("/catalog <tenant>", "Inspect live Flagsmith offers for a tenant")
     tbl.add_row("/undo <id>", "Disable Flagsmith availability flag for a launch")
     tbl.add_row("/audit <id>", "Show audit trail events for a launch")
+    tbl.add_row("/receipt [id]", "Generate deterministic launch receipt markdown file")
+    tbl.add_row("/demo", "Run offline judge quickstart demo (no network/keys)")
     tbl.add_row("/clear", "Clear screen and re-render welcome banner")
     tbl.add_row("/exit", "Exit Kiln CLI")
     console.print(tbl)
