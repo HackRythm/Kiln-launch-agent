@@ -33,6 +33,7 @@ from kiln.execution.executor import StagedExecutor
 from kiln.execution.journal import append_audit_event, atomic_write_json
 from kiln.execution.undo import disable_offering
 from kiln.flagsmith.admin import FlagsmithAdminAdapter
+from kiln.receipt import write_receipt
 from kiln.ui import ACCENT, CORAL, DIM, EMERALD, MUTED, ROSE, TEAL, render_banner, render_help_panel, render_matrix_result, render_plan_result, render_tool_event
 from kiln.verify.matrix import run_verification_matrix
 
@@ -138,6 +139,18 @@ def main(ctx: typer.Context) -> None:
                 console.print(f"[{ROSE}]Usage: /audit <launch_id>[/]")
             else:
                 audit(lid)
+            continue
+        if cmd_word in {"/receipt", "receipt"}:
+            parts = raw.split(maxsplit=1)
+            lid = parts[1].strip() if len(parts) > 1 else last_launch_id
+            if not lid:
+                console.print(f"[{ROSE}]Usage: /receipt <launch_id> (or run after planning/executing a launch)[/]")
+            else:
+                receipt(lid)
+            continue
+        if cmd_word in {"/demo", "demo"}:
+            from kiln.demo import run_demo
+            run_demo()
             continue
         if raw.startswith("/"):
             console.print(f"[{ROSE}]Unknown command '{raw}'. Type /help for commands.[/]")
@@ -327,3 +340,24 @@ def audit(launch_id: str) -> None:
         return
     for line in path.read_text(encoding="utf-8").splitlines():
         console.print(line)
+
+
+@app.command()
+def receipt(launch_id: str) -> None:
+    """Generate a deterministic launch receipt markdown file at receipts/<launch_id>.md."""
+    try:
+        path = write_receipt(launch_id)
+        console.print(f"[bold #34D399]Receipt generated successfully:[/] [white]{path}[/]")
+    except Exception as exc:
+        console.print(f"[#F87171]Failed to generate receipt: {exc}[/]")
+        raise typer.Exit(code=1)
+
+
+@app.command()
+def demo(no_color: bool = typer.Option(False, "--no-color", help="Disable colored output")) -> None:
+    """Run offline judge quickstart demo (no Docker, no Ollama, no API keys)."""
+    from kiln.demo import run_demo
+    code = run_demo(no_color=no_color)
+    if code != 0:
+        raise typer.Exit(code=code)
+
