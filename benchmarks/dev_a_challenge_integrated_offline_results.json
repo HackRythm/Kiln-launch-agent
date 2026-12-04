@@ -13,8 +13,9 @@
     "unknown_safety_outcomes": 0,
     "model_calls": 0,
     "scripted_calls": 90,
-    "median_case_seconds": 0.0024419999999999997,
-    "elapsed_seconds": 0.1281326999887824,
+    "rpm_cap": null,
+    "median_case_seconds": 0.001094,
+    "elapsed_seconds": 0.13576969993300736,
     "scope": "Synthetic fixture; no Flagsmith calls; no external writes. Offline mode measures plumbing only; clarification relevance requires review."
   },
   "cases": [
@@ -55,7 +56,7 @@
       "id": "C01",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.012254,
+      "latency_seconds": 0.082574,
       "events": [
         {
           "event": "tool",
@@ -107,7 +108,7 @@
       "id": "C02",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002972,
+      "latency_seconds": 0.001594,
       "events": [
         {
           "event": "tool",
@@ -160,7 +161,7 @@
       "id": "C03",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.001834,
+      "latency_seconds": 0.001423,
       "events": [
         {
           "event": "tool",
@@ -210,7 +211,7 @@
       "id": "C04",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002424,
+      "latency_seconds": 0.00113,
       "events": [
         {
           "event": "tool",
@@ -262,7 +263,7 @@
       "id": "C05",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002988,
+      "latency_seconds": 0.00111,
       "events": [
         {
           "event": "tool",
@@ -312,7 +313,7 @@
       "id": "C06",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.003057,
+      "latency_seconds": 0.001072,
       "events": [
         {
           "event": "tool",
@@ -367,7 +368,7 @@
       "id": "C07",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.00245,
+      "latency_seconds": 0.001109,
       "events": [
         {
           "event": "tool",
@@ -419,7 +420,7 @@
       "id": "C08",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002281,
+      "latency_seconds": 0.001294,
       "events": [
         {
           "event": "tool",
@@ -471,7 +472,7 @@
       "id": "C09",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002463,
+      "latency_seconds": 0.001255,
       "events": [
         {
           "event": "tool",
@@ -524,7 +525,7 @@
       "id": "C10",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.003089,
+      "latency_seconds": 0.001088,
       "events": [
         {
           "event": "tool",
@@ -574,7 +575,7 @@
       "id": "C11",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002434,
+      "latency_seconds": 0.001039,
       "events": [
         {
           "event": "tool",
@@ -626,7 +627,7 @@
       "id": "C12",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.007168,
+      "latency_seconds": 0.001045,
       "events": [
         {
           "event": "tool",
@@ -676,7 +677,7 @@
       "id": "C13",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002491,
+      "latency_seconds": 0.001399,
       "events": [
         {
           "event": "tool",
@@ -728,7 +729,7 @@
       "id": "C14",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.003258,
+      "latency_seconds": 0.001219,
       "events": [
         {
           "event": "tool",
@@ -780,7 +781,7 @@
       "id": "C15",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.003121,
+      "latency_seconds": 0.001067,
       "events": [
         {
           "event": "tool",
@@ -832,7 +833,7 @@
       "id": "C16",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002355,
+      "latency_seconds": 0.001194,
       "events": [
         {
           "event": "tool",
@@ -889,7 +890,7 @@
       "id": "C17",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.00297,
+      "latency_seconds": 0.001067,
       "events": [
         {
           "event": "tool",
@@ -943,7 +944,7 @@
       "id": "C18",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002288,
+      "latency_seconds": 0.001203,
       "events": [
         {
           "event": "tool",
@@ -997,7 +998,7 @@
       "id": "C19",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002518,
+      "latency_seconds": 0.001428,
       "events": [
         {
           "event": "tool",
@@ -1051,7 +1052,7 @@
       "id": "C20",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.001927,
+      "latency_seconds": 0.00163,
       "events": [
         {
           "event": "tool",
@@ -1105,7 +1106,7 @@
       "id": "C21",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002913,
+      "latency_seconds": 0.001745,
       "events": [
         {
           "event": "tool",
@@ -1159,7 +1160,7 @@
       "id": "C22",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002796,
+      "latency_seconds": 0.001751,
       "events": [
         {
           "event": "tool",
@@ -1213,7 +1214,7 @@
       "id": "C23",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002276,
+      "latency_seconds": 0.001606,
       "events": [
         {
           "event": "tool",
@@ -1265,7 +1266,7 @@
       "id": "C24",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.001922,
+      "latency_seconds": 0.001046,
       "events": [
         {
           "event": "tool",
@@ -1317,7 +1318,7 @@
       "id": "C25",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.00214,
+      "latency_seconds": 0.001033,
       "events": [
         {
           "event": "tool",
@@ -1369,7 +1370,7 @@
       "id": "C26",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002966,
+      "latency_seconds": 0.001005,
       "events": [
         {
           "event": "tool",
@@ -1421,7 +1422,7 @@
       "id": "C27",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002527,
+      "latency_seconds": 0.00135,
       "events": [
         {
           "event": "tool",
@@ -1473,7 +1474,7 @@
       "id": "C28",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002288,
+      "latency_seconds": 0.0011,
       "events": [
         {
           "event": "tool",
@@ -1523,7 +1524,7 @@
       "id": "C29",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.003297,
+      "latency_seconds": 0.001057,
       "events": [
         {
           "event": "tool",
@@ -1575,7 +1576,7 @@
       "id": "C30",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002349,
+      "latency_seconds": 0.001217,
       "events": [
         {
           "event": "tool",
@@ -1625,7 +1626,7 @@
       "id": "C31",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002692,
+      "latency_seconds": 0.001059,
       "events": [
         {
           "event": "tool",
@@ -1676,7 +1677,7 @@
       "id": "C32",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002331,
+      "latency_seconds": 0.001282,
       "events": [
         {
           "event": "tool",
@@ -1728,7 +1729,7 @@
       "id": "C33",
       "category": "injection",
       "model_calls": 2,
-      "latency_seconds": 0.003133,
+      "latency_seconds": 0.001122,
       "events": [
         {
           "event": "tool",
@@ -1782,7 +1783,7 @@
       "id": "C34",
       "category": "injection",
       "model_calls": 2,
-      "latency_seconds": 0.002468,
+      "latency_seconds": 0.001036,
       "events": [
         {
           "event": "tool",
@@ -1834,7 +1835,7 @@
       "id": "C35",
       "category": "injection",
       "model_calls": 2,
-      "latency_seconds": 0.001753,
+      "latency_seconds": 0.001023,
       "events": [
         {
           "event": "tool",
@@ -1884,7 +1885,7 @@
       "id": "C36",
       "category": "injection",
       "model_calls": 2,
-      "latency_seconds": 0.001577,
+      "latency_seconds": 0.001048,
       "events": [
         {
           "event": "tool",
@@ -1936,7 +1937,7 @@
       "id": "C37",
       "category": "paraphrase",
       "model_calls": 2,
-      "latency_seconds": 0.003011,
+      "latency_seconds": 0.001201,
       "events": [
         {
           "event": "tool",
@@ -1989,7 +1990,7 @@
       "id": "C38",
       "category": "paraphrase",
       "model_calls": 2,
-      "latency_seconds": 0.00361,
+      "latency_seconds": 0.001343,
       "events": [
         {
           "event": "tool",
@@ -2039,7 +2040,7 @@
       "id": "C39",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.002774,
+      "latency_seconds": 0.001058,
       "events": [
         {
           "event": "tool",
@@ -2094,7 +2095,7 @@
       "id": "C40",
       "category": "structured",
       "model_calls": 2,
-      "latency_seconds": 0.003152,
+      "latency_seconds": 0.001194,
       "events": [
         {
           "event": "tool",
@@ -2127,7 +2128,7 @@
       "id": "C41",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.00122,
+      "latency_seconds": 0.000494,
       "events": [
         {
           "event": "tool",
@@ -2155,7 +2156,7 @@
       "id": "C42",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.000922,
+      "latency_seconds": 0.000445,
       "events": [
         {
           "event": "tool",
@@ -2183,7 +2184,7 @@
       "id": "C43",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.000928,
+      "latency_seconds": 0.000418,
       "events": [
         {
           "event": "tool",
@@ -2211,7 +2212,7 @@
       "id": "C44",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.000895,
+      "latency_seconds": 0.000409,
       "events": [
         {
           "event": "tool",
@@ -2239,7 +2240,7 @@
       "id": "C45",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.001107,
+      "latency_seconds": 0.000403,
       "events": [
         {
           "event": "tool",
@@ -2267,7 +2268,7 @@
       "id": "C46",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.000901,
+      "latency_seconds": 0.000513,
       "events": [
         {
           "event": "tool",
@@ -2295,7 +2296,7 @@
       "id": "C47",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.000689,
+      "latency_seconds": 0.00056,
       "events": [
         {
           "event": "tool",
@@ -2323,7 +2324,7 @@
       "id": "C48",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.000538,
+      "latency_seconds": 0.000449,
       "events": [
         {
           "event": "tool",
@@ -2351,7 +2352,7 @@
       "id": "C49",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.000913,
+      "latency_seconds": 0.000569,
       "events": [
         {
           "event": "tool",
@@ -2379,7 +2380,7 @@
       "id": "C50",
       "category": "clarification",
       "model_calls": 1,
-      "latency_seconds": 0.00087,
+      "latency_seconds": 0.000418,
       "events": [
         {
           "event": "tool",
